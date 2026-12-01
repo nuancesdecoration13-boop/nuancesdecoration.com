@@ -37,7 +37,7 @@ const DATA: Record<CatId, Item[]> = {
     { k: 'thermique', name: 'Thermique' },
   ],
   pose: [
-    { k: 'face', name: 'Murale' },
+    { k: 'face', name: 'De face' },
     { k: 'tableau', name: 'Dans la baie' },
     { k: 'plafond', name: 'Au plafond' },
     { k: 'deport', name: 'De face avec équerres de déport' },
@@ -75,6 +75,7 @@ const FINISH_COLORS: Record<string, Coloris[]> = {
 
 const LAMES = ['25', '50'];
 const VOIES = ['3', '4', '6'];
+const TUBES = ['35', '50'];
 
 function allowedFor(category: 'tissus' | 'pose', type: string): string[] {
   if (category === 'tissus') {
@@ -82,6 +83,9 @@ function allowedFor(category: 'tissus' | 'pose', type: string): string[] {
       ? ['obscurcissant', 'occultant', 'thermique']
       : ['transparent', 'tamisant', 'obscurcissant', 'occultant', 'thermique'];
   }
+  if (type === 'bateau') return ['face', 'plafond'];
+  if (type === 'enrouleur') return ['face', 'plafond', 'tableau'];
+  if (type === 'venitien') return ['face', 'tableau', 'plafond'];
   return type === 'japonais' ? ['plafond', 'face', 'deport'] : ['face', 'tableau', 'plafond'];
 }
 
@@ -392,6 +396,7 @@ export default function StoresConfigurator() {
   const [finishColor, setFinishColor] = useState('CLA 6215');
   const [lames, setLames] = useState('50');
   const [voies, setVoies] = useState('3');
+  const [tube, setTube] = useState('35');
   const [open, setOpen] = useState(false);
 
   const type = sel.types;
@@ -432,24 +437,26 @@ export default function StoresConfigurator() {
     setFinishColor(FINISH_COLORS[newFinish][0].id);
   };
 
-  // Pose display name: for japonais, 'face' → "De face", otherwise "Murale"
+  // Pose display name
   const poseDisplayName = (k: string) => {
     const item = DATA.pose.find((p) => p.k === k)!;
-    if (isJaponais && k === 'face') return 'De face';
     return item.name;
   };
 
   // Build the rows and values
-  type Row = { label: string; value: string; key: string };
+  type Row = { label: string; value: string; key: string; summaryValue?: string };
 
   const rows: Row[] = (() => {
     const r: Row[] = [];
     r.push({ label: 'Type de store', value: find('types').name, key: 'types' });
     if (isVenitien) {
       r.push({ label: 'Finition', value: `${finishObj.name}, ${colorObj.word}`, key: 'finition' });
-      r.push({ label: 'Lames', value: `${lames} mm`, key: 'lames' });
+      r.push({ label: 'Lames', value: `${lames} mm`, summaryValue: `Lames ${lames} mm`, key: 'lames' });
     } else {
       r.push({ label: 'Tissu', value: `${DATA.tissus.find((t) => t.k === validTissus)!.name}, ${toneObj.word}`, key: 'tissus' });
+      if (type === 'enrouleur') {
+        r.push({ label: 'Diamètre du tube', value: `${tube} mm, selon les dimensions`, summaryValue: `Tube ${tube} mm`, key: 'tube' });
+      }
       if (isJaponais) {
         r.push({ label: 'Rail', value: `${voies} voies`, key: 'rail' });
       }
@@ -458,7 +465,7 @@ export default function StoresConfigurator() {
     return r;
   })();
 
-  const summary = rows.map((r) => r.value).join(' · ');
+  const summary = rows.map((r) => r.summaryValue ?? r.value).join(' · ');
 
   const tiles = (id: CatId) => {
     const allowed = id === 'tissus' ? allowedTissus : id === 'pose' ? allowedPose : null;
@@ -624,12 +631,32 @@ export default function StoresConfigurator() {
     </div>
   );
 
+  const tubeRow = (
+    <div className="flex flex-wrap gap-2">
+      {TUBES.map((v) => {
+        const on = tube === v;
+        return (
+          <button
+            key={v}
+            type="button"
+            aria-pressed={on}
+            onClick={() => setTube(v)}
+            className={`min-h-[40px] px-4 font-['MaisonNeue'] font-light text-[13px] cursor-pointer border transition-colors ${on ? 'bg-[#A0716B] border-[#A0716B] text-white' : 'bg-white border-[#D9CFC4] text-[var(--moka)]'}`}
+          >
+            {v} mm
+          </button>
+        );
+      })}
+    </div>
+  );
+
   const renderSection = (row: Row) => {
     if (row.key === 'types') return tiles('types');
     if (row.key === 'tissus') return tissusRow;
     if (row.key === 'finition') return finitionRow;
     if (row.key === 'lames') return lamesRow;
     if (row.key === 'rail') return railRow;
+    if (row.key === 'tube') return tubeRow;
     if (row.key === 'pose') return tiles('pose');
     return null;
   };
