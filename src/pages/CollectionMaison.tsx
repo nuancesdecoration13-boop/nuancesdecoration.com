@@ -14,6 +14,7 @@ interface Product {
   colors: number;
   price: string;
   badge?: string;
+  tip?: { before: string; after: string };
   img: string;
   alt: string;
 }
@@ -49,11 +50,11 @@ const PRODUCTS: Product[] = [
   { cat: 'plaids', name: 'Plaid Curly', sub: '140x180 cm', colors: 6, price: '106 €', img: 'plaid-curly-naturel.jpg', alt: 'Plaid Curly plié, laine mérinos et fil bouclette' },
   { cat: 'plaids', name: 'Plaid Stellar', sub: '140x180 cm ou 140x250 cm', colors: 6, price: 'Dès 90 €', img: 'plaid-stellar-corail.jpg', alt: 'Plaid Stellar plié, fil chiné corail' },
   { cat: 'plaids', name: 'Plaid Ruby', sub: '140x180 cm ou 140x250 cm', colors: 5, price: 'Dès 90 €', img: 'plaid-ruby-taupe.jpg', alt: 'Plaid Ruby plié, petit damier taupe' },
-  { cat: 'dessus', name: 'Dessus de lit gaze de coton', sub: '130x220 cm', colors: 0, price: 'Dès 75 €', badge: 'Plusieurs coloris', img: 'dessus-de-lit-gaze.jpg', alt: 'Dessus de lit en gaze de coton à carreaux vichy terracotta, plié, avec pompons' },
-  { cat: 'coussins', name: 'Coussin velours à franges', sub: '45x45 cm ou 30x50 cm', colors: 0, price: 'Dès 40 €', badge: 'Plusieurs coloris', img: 'coussin-franges.jpg', alt: 'Coussin en tissu crème bordé de franges brunes' },
-  { cat: 'coussins', name: 'Coussin à volants', sub: '30x30 cm', colors: 0, price: '50 €', badge: 'Plusieurs coloris', img: 'coussin-volants.jpg', alt: 'Coussin rayé beige et blanc bordé de volants en lin écru' },
-  { cat: 'trousses', name: 'Petite trousse matelassée', sub: '44x51 cm', colors: 0, price: '38 €', badge: 'Plusieurs coloris', img: 'trousse-petite.jpg', alt: 'Deux trousses matelassées à motifs floraux, framboise et moutarde' },
-  { cat: 'trousses', name: 'Grande trousse matelassée', sub: '48x68 cm', colors: 0, price: '58 €', badge: 'Plusieurs coloris', img: 'trousse-grande.jpg', alt: 'Grande trousse matelassée à motif floral sur fond framboise' }
+  { cat: 'dessus', name: 'Dessus de lit gaze de coton', sub: '130x220 cm', colors: 0, price: 'Dès 75 €', badge: 'Autres coloris', tip: { before: '', after: ' pour connaître les autres coloris disponibles en magasin. Vous pouvez également opter pour la personnalisation, en choisissant le tissu de votre choix.' }, img: 'dessus-de-lit-gaze.jpg', alt: 'Dessus de lit en gaze de coton à carreaux vichy terracotta, plié, avec pompons' },
+  { cat: 'coussins', name: 'Coussin velours à franges', sub: '45x45 cm ou 30x50 cm', colors: 0, price: 'Dès 40 €', badge: 'Personnalisation possible', tip: { before: 'Davantage de coloris de franges et de tissus sont disponibles sur commande. ', after: ' pour en savoir plus.' }, img: 'coussin-franges.jpg', alt: 'Coussin en tissu crème bordé de franges brunes' },
+  { cat: 'coussins', name: 'Coussin à volants', sub: '30x30 cm', colors: 0, price: '50 €', badge: 'Personnalisation possible', tip: { before: 'Davantage de coloris et de tissus sont disponibles sur commande. ', after: ' pour en savoir plus.' }, img: 'coussin-volants.jpg', alt: 'Coussin rayé beige et blanc bordé de volants en lin écru' },
+  { cat: 'trousses', name: 'Petite trousse matelassée', sub: '44x51 cm', colors: 0, price: '38 €', badge: '', img: 'trousse-petite.jpg', alt: 'Deux trousses matelassées à motifs floraux, framboise et moutarde' },
+  { cat: 'trousses', name: 'Grande trousse matelassée', sub: '48x68 cm', colors: 0, price: '58 €', badge: '', img: 'trousse-grande.jpg', alt: 'Grande trousse matelassée à motif floral sur fond framboise' }
     ];
 
 const PLAIDS: Record<string, PlaidInfo> = {
@@ -258,6 +259,7 @@ export default function CollectionMaison() {
   const [cat, setCat] = useState<Category | 'tout'>('tout');
   const [openPlaid, setOpenPlaid] = useState<Product | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
+  const [tip, setTip] = useState<string | null>(null);
 
   useEffect(() => {
     const open = openPlaid || contactOpen;
@@ -266,6 +268,7 @@ export default function CollectionMaison() {
       if (e.key === 'Escape') {
         setOpenPlaid(null);
         setContactOpen(false);
+        setTip(null);
       }
     };
     document.addEventListener('keydown', onKey);
@@ -277,11 +280,20 @@ export default function CollectionMaison() {
     };
   }, [openPlaid, contactOpen]);
 
+  useEffect(() => {
+    if (!tip) return;
+    const onClick = () => setTip(null);
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, [tip]);
+
   const list = cat === 'tout' ? PRODUCTS : PRODUCTS.filter((p) => p.cat === cat);
   const openContact = () => {
     setOpenPlaid(null);
+    setTip(null);
     setContactOpen(true);
   };
+  const closeTip = () => setTip(null);
 
   return (
     <>
@@ -306,7 +318,7 @@ export default function CollectionMaison() {
                 key={c.id}
                 type="button"
                 aria-pressed={c.id === cat}
-                onClick={() => setCat(c.id)}
+                onClick={() => { setCat(c.id); closeTip(); }}
                 className={`min-h-[40px] px-4 border-none cursor-pointer font-['MaisonNeue'] font-bold text-[10px] tracking-[2.5px] uppercase transition-colors ${
                   c.id === cat ? 'bg-[var(--moka)] text-[var(--linen)]' : 'bg-white text-[var(--moka)] hover:bg-[var(--linen)]'
                 }`}
@@ -328,11 +340,30 @@ export default function CollectionMaison() {
                 <div key={p.name} className={`group flex flex-col gap-1 min-w-0 ${isPlaid ? 'cursor-pointer' : ''}`} onClick={open}>
                   <div className="relative aspect-[4/5] bg-[#EFEAE3] mb-3 overflow-hidden">
                     <img src={`${BASE}${p.img}`} alt={p.alt} className="absolute inset-0 w-full h-full object-cover block" loading="lazy" />
-                    {p.badge && (
+                    {p.badge && p.tip ? (
+                      <>
+                        <button
+                          type="button"
+                          aria-expanded={tip === p.name}
+                          onClick={(e) => { e.stopPropagation(); setTip(tip === p.name ? null : p.name); }}
+                          className="absolute top-3 left-3 z-[3] bg-[#F0E4DF] text-[var(--moka)] font-['MaisonNeue'] font-bold text-[9px] tracking-[2px] uppercase leading-[1.3] px-2 py-1 border-none cursor-pointer"
+                        >
+                          {p.badge}
+                        </button>
+                        {tip === p.name && (
+                          <div role="note" onClick={(e) => e.stopPropagation()} className="absolute top-[44px] left-3 right-3 z-[4] bg-white border border-[#E3D6CC] shadow-[0_6px_18px_rgba(62,36,22,0.10)] px-4 py-3.5 cursor-default">
+                            <span aria-hidden="true" className="absolute -top-[6px] left-[18px] w-[10px] h-[10px] bg-white border-l border-t border-[#E3D6CC] rotate-45" />
+                            <p className="m-0 font-['MaisonNeue'] font-light text-[12px] leading-[1.6] text-[var(--charcoal)]">
+                              {p.tip.before}<button type="button" onClick={() => { setTip(null); setContactOpen(true); }} className="bg-transparent border-none p-0 cursor-pointer font-['MaisonNeue'] font-light text-[12px] text-[var(--moka)] underline underline-offset-[3px] decoration-[#A0716B]">Contactez-nous</button>{p.tip.after}
+                            </p>
+                          </div>
+                        )}
+                      </>
+                    ) : p.badge ? (
                       <span className="absolute top-3 left-3 bg-[#F0E4DF] text-[var(--moka)] font-['MaisonNeue'] font-bold text-[9px] tracking-[2px] uppercase leading-[1.3] px-2 py-1">
                         {p.badge}
                       </span>
-                    )}
+                    ) : null}
                   </div>
                   <div className="flex justify-between items-baseline gap-3">
                     {isPlaid ? (
