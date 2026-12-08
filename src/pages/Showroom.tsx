@@ -10,36 +10,21 @@ export default function Showroom() {
         description="Découvrez notre showroom de 100 m² à Marseille : plus de 500 références de tissus, réalisations finies et conseils personnalisés. 63 Av. de Montredon, 13008 Marseille."
         path="/showroom"
       />
-      {/* Bannière — texte gauche, visuel droite */}
-      <section className="grid grid-cols-1 md:grid-cols-2 min-h-[60vh] bg-[var(--grege-p)]">
-        <div className="flex flex-col justify-center px-8 py-16 md:px-16 md:py-20 order-2 md:order-1">
-          <span className="font-['MaisonNeue'] font-thin text-[9px] tracking-[4px] uppercase text-[var(--primary)] mb-5 block">
-            Notre showroom
-          </span>
-          <h1 className="font-['FreeSerif'] font-black text-[44px] md:text-[60px] text-[var(--moka)] leading-[1.05] mb-6">
-            Un espace dédié
-            <br />à vos inspirations
-          </h1>
-          <div className="w-16 h-[2px] bg-[var(--primary)] mb-8"></div>
-          <p className="font-['MaisonNeue'] font-light text-[14px] text-[var(--warm)] leading-[1.9] max-w-md">
-            100&nbsp;m² de tissus nobles, d'échantillons et de réalisations finies pour vous aider
-            à visualiser et concrétiser votre projet sur mesure.
-          </p>
-        </div>
-        <div className="relative overflow-hidden aspect-[4/3] md:aspect-auto order-1 md:order-2">
-          <img
-            src={`${import.meta.env.BASE_URL}header-showroom.jpg`}
-            alt="Notre showroom"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-        </div>
-      </section>
-
       {/* Infos + carte */}
       <section className="bg-white">
         <div className="grid grid-cols-1 md:grid-cols-2">
           {/* Colonne gauche — adresse, horaires, tél, conseil */}
           <div className="px-8 py-14 md:px-16 md:py-20 flex flex-col justify-center space-y-8 border-r border-[var(--pale)]">
+            <div>
+              <span className="font-['MaisonNeue'] font-thin text-[9px] tracking-[4px] uppercase text-[var(--primary)] block mb-3">
+                Nuances Décoration
+              </span>
+              <h1 className="font-['FreeSerif'] font-black text-[32px] md:text-[40px] text-[var(--moka)] leading-[1.1]">
+                Notre showroom à Marseille
+              </h1>
+              <div className="w-16 h-[2px] bg-[var(--primary)] mt-5"></div>
+            </div>
+
             <div className="flex gap-4">
               <MapPin size={22} className="text-[var(--primary)] flex-shrink-0 mt-1" />
               <div>
