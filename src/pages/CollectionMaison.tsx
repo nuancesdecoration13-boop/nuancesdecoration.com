@@ -416,8 +416,8 @@ export default function CollectionMaison() {
             </p>
           </div>
           <div className="w-full md:w-[440px] shrink-0 flex flex-col gap-3 text-center">
-            <Link to="/contact" className={`${BTN_DARK} py-4 px-5`}>Prendre rendez-vous</Link>
-            <button type="button" aria-haspopup="dialog" onClick={openContact} className={`${BTN_LIGHT} py-4 px-5`}>Nous contacter</button>
+            <Link to="/contact" className={`${BTN_DARK} py-4 px-5`}><span style={{ fontSize: '12px' }}>Prendre rendez-vous</span></Link>
+            <button type="button" aria-haspopup="dialog" onClick={openContact} className={`${BTN_LIGHT} py-4 px-5`}><span style={{ fontSize: '12px' }}>Nous contacter</span></button>
           </div>
         </div>
       </section>
