@@ -42,8 +42,8 @@ export function ReassuranceStrip() {
   const [activeIndex, setActiveIndex] = useState(0);
   const sliderRef = useRef<HTMLDivElement>(null);
   const items = [
-    { label: 'CONSEILS', text: "Choix des tissus et des têtes, à l'atelier ou chez vous.", icon: Sparkles },
-    { label: 'PRISE DE MESURES', text: 'Nous relevons les cotes sur place, au millimètre.', icon: Ruler },
+    { label: 'CONSEILS', text: "Choix des tissus et des finitions, à l'atelier ou chez vous.", icon: Sparkles },
+    { label: 'PRISE DE MESURES', text: 'Nous relevons les cotes sur place, au centimètres près.', icon: Ruler },
     { label: 'CONFECTION LOCALE', text: 'Chaque pièce est coupée et cousue dans notre atelier à Marseille.', icon: Scissors },
     { label: 'POSE', text: 'Tringles, rails et stores posés par nos soins.', icon: Waves },
   ];
