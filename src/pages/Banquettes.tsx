@@ -3,6 +3,7 @@ import { drawWeave, drawFolds } from '../utils/canvasDrawing';
 import RealisationsGrid from '../components/RealisationsGrid';
 import { indoorGallery } from '../data/galleryItems';
 import CollectionMaisonPromo from '../components/CollectionMaisonPromo';
+import BanquettesConfigurator from '../components/BanquettesConfigurator';
 
 export default function Banquettes() {
   return (
@@ -34,7 +35,12 @@ export default function Banquettes() {
         (c) => drawFolds(c, '#B0A090', '#C8B8A8', '#907868', 5),
         (c) => drawWeave(c, '#A8988', '#887068'),
       ]}
-      extraContent={<RealisationsGrid items={indoorGallery} after={<CollectionMaisonPromo />} />}
+      extraContent={
+        <>
+          <BanquettesConfigurator variant="interieur" />
+          <RealisationsGrid items={indoorGallery} after={<CollectionMaisonPromo />} />
+        </>
+      }
     />
   );
 }

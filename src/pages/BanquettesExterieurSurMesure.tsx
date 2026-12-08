@@ -2,6 +2,7 @@ import CategoryPage from './CategoryPage';
 import { drawNautical, drawWeave } from '../utils/canvasDrawing';
 import RealisationsGrid from '../components/RealisationsGrid';
 import { outdoorGallery } from '../data/galleryItems';
+import BanquettesConfigurator from '../components/BanquettesConfigurator';
 
 export default function BanquettesExterieurSurMesure() {
   return (
@@ -32,7 +33,12 @@ export default function BanquettesExterieurSurMesure() {
         drawNautical,
         (c) => drawWeave(c, '#9AAEB8', '#7B90A0'),
       ]}
-      extraContent={<RealisationsGrid items={outdoorGallery} />}
+      extraContent={
+        <>
+          <BanquettesConfigurator variant="exterieur" />
+          <RealisationsGrid items={outdoorGallery} />
+        </>
+      }
     />
   );
 }
