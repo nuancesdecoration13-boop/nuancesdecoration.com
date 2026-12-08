@@ -310,7 +310,7 @@ export default function CollectionMaison() {
           <h1 className={`${SERIF} text-[40px] leading-[1.1] m-0`}>Notre collection maison</h1>
           <span aria-hidden="true" className="w-12 h-px bg-[var(--primary)]" />
           <p className="font-['MaisonNeue'] font-light text-[13px] text-[var(--warm)] leading-[1.8] m-0">
-            Des pièces disponibles dans notre showroom au 63 Avenue de Montredon, ou sur commande.
+            Des pièces pour la maison, disponibles dans notre showroom au 63 Avenue de Montredon, ou sur commande.
           </p>
           <nav aria-label="Catégories de la collection maison" className="flex flex-wrap justify-center gap-2 mt-5">
             {CATEGORIES.map((c) => (
