@@ -214,11 +214,9 @@ export default function Article() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {relatedArticles.map((relatedArticle) => <ArticleCard key={relatedArticle.slug} article={relatedArticle} />)}
         </div>
-      </section>
-
-      <section className="bg-[var(--moka)] py-14 px-6 text-center">
-        <h2 className="font-['FreeSerif'] font-black text-[26px] text-[var(--linen)] leading-[1.2] mb-8">Tous nos conseils pour vos rideaux et vos stores</h2>
-        <Link to="/conseils" className="inline-block font-['MaisonNeue'] font-bold text-[12px] tracking-[2.5px] uppercase text-[var(--linen)] border border-[var(--linen)] py-3 px-6 no-underline transition-colors hover:bg-[var(--linen)] hover:text-[var(--moka)]">TOUS LES CONSEILS</Link>
+        <div className="mt-14 flex justify-center">
+          <Link to="/conseils" className="inline-block w-full sm:w-auto sm:min-w-[320px] text-center font-['MaisonNeue'] font-bold text-[12px] tracking-[2.5px] uppercase text-[var(--linen)] bg-[var(--moka)] border-none py-4 px-12 cursor-pointer no-underline transition-colors hover:bg-[var(--charcoal)]">TOUS LES CONSEILS</Link>
+        </div>
       </section>
 
       <ProjectBlock />
