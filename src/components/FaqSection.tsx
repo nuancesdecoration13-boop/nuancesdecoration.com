@@ -104,7 +104,7 @@ export default function FaqSection({ pageKey }: { pageKey: string }) {
                       id={answerId(index)}
                       role="region"
                       aria-labelledby={questionId(index)}
-                      hidden={!isDesktop || mobileOpened !== index}
+                      hidden={mobileOpened !== index}
                       className="bg-white p-5 mt-0 mb-4"
                     >
                       {answerParagraphs(item, true)}
