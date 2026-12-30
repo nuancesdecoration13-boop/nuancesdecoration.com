@@ -1,24 +1,56 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Ruler, Scissors, Sparkles, Waves } from 'lucide-react';
-import { formatArticleDate, readingTime, type Article } from '../data/articles';
+import { type Article } from '../data/articles';
 
-export function ArticleCard({ article, compact = false }: { article: Article; compact?: boolean }) {
+export function ArticleCard({ article }: { article: Article }) {
+  const isLongueur = article.slug === 'longueur-rideaux-tombe';
   return (
-    <article className={compact ? 'flex gap-4 group' : 'group'}>
-      <Link to={`/conseils/${article.slug}`} className={compact ? 'relative block w-28 h-24 shrink-0 overflow-hidden' : 'relative block overflow-hidden aspect-[4/3] mb-5'}>
-        <img src={article.heroCard} alt={article.heroImageAlt} width={article.cardWidth} height={article.cardHeight} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-        {!compact && <span className="absolute bottom-2 left-2 bg-[var(--linen)] px-2 py-1 font-['MaisonNeue'] text-[9px] text-[var(--charcoal)]">{article.category}</span>}
+    <article className="group">
+      <Link to={`/conseils/${article.slug}`} className="block no-underline">
+        <div className="relative block overflow-hidden aspect-[3/2] mb-4">
+          <img
+            src={article.heroCard}
+            alt={article.heroImageAlt}
+            width={article.cardWidth}
+            height={article.cardHeight}
+            loading="lazy"
+            style={isLongueur ? { objectPosition: 'center bottom' } : undefined}
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+        <span className="block font-['DM_Sans'] font-medium text-[11px] tracking-[0.2em] uppercase text-[#A0716B] mb-2">{article.category}</span>
+        <h3 className="font-['FreeSerif'] font-bold text-[22px] text-[#3D2314] leading-[1.15] mb-3 group-hover:text-[#A0716B] transition-colors">{article.title}</h3>
+        <p className="font-['DM_Sans'] text-[14px] text-[#6B5E59] leading-[1.6] mb-3">{article.metaDescription}</p>
+        <span className="inline-block font-['DM_Sans'] font-medium text-[11px] tracking-[0.2em] uppercase text-[#3D2314] border-b border-[#A0716B] pb-1">LIRE L'ARTICLE</span>
       </Link>
-      <div className={compact ? 'min-w-0' : ''}>
-        <span className="font-['MaisonNeue'] font-bold text-[9px] tracking-[2px] uppercase text-[var(--primary)]">{article.category}</span>
-        <h3 className={`${compact ? 'text-[19px] mt-2 mb-2' : 'text-[24px] mt-3 mb-3'} font-['FreeSerif'] font-black text-[var(--moka)] leading-[1.08]`}>
-          <Link to={`/conseils/${article.slug}`} className="no-underline text-inherit transition-colors hover:text-[var(--primary)]">{article.title}</Link>
-        </h3>
-        {!compact && <p className="font-['MaisonNeue'] font-light text-[13px] text-[var(--charcoal)] leading-[1.65] mb-4">{article.lead}</p>}
-        <p className="font-['MaisonNeue'] font-light text-[11px] text-[var(--primary)]">{formatArticleDate(article.datePublished)} · {readingTime(article)}</p>
-      </div>
     </article>
+  );
+}
+
+export function RideauxPromoBlock({ variant = 'rideaux' }: { variant?: 'rideaux' | 'stores' }) {
+  const isStores = variant === 'stores';
+  const image = isStores ? `${import.meta.env.BASE_URL}images/stores-header.jpg` : `${import.meta.env.BASE_URL}rideaux-hero.jpg`;
+  const link = isStores ? '/realisations/stores/' : '/realisations/rideaux/';
+  return (
+    <section className="bg-[#F8F4F0] px-6 py-14 md:px-12 md:py-16">
+      <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-12">
+        <div className="w-full md:w-[380px] shrink-0 overflow-hidden aspect-[3/2]">
+          <img src={image} alt={isStores ? 'Stores sur mesure' : 'Rideaux sur mesure'} width={800} height={533} loading="lazy" className="w-full h-full object-cover" />
+        </div>
+        <div className="text-center md:text-left">
+          <h2 className="font-['FreeSerif'] font-bold text-[30px] text-[#3D2314] leading-[1.15] mb-3">{isStores ? 'Vos stores sur mesure' : 'Vos rideaux sur mesure'}</h2>
+          <p className="font-['DM_Sans'] text-[15px] text-[#6B5E59] leading-[1.7] mb-6 max-w-md mx-auto md:mx-0">
+            {isStores
+              ? 'Store bateau, enrouleur, vénitien ou paroi japonaise : nous confectionnons et posons vos stores sur mesure, à Marseille.'
+              : 'Rideaux, doublures et têtes de rideaux confectionnés sur mesure dans notre atelier marseillais, pour un tombé parfait.'}
+          </p>
+          <Link to={link} className="inline-block font-['DM_Sans'] font-medium text-[11px] tracking-[0.2em] uppercase text-[#3D2314] border-b border-[#A0716B] pb-1 no-underline hover:text-[#A0716B] transition-colors">
+            DÉCOUVRIR {isStores ? 'NOS STORES' : 'NOS RIDEAUX'}
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }
 

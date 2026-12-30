@@ -1,64 +1,87 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
-import { ArticleCard, ProjectBlock, ReassuranceStrip } from '../components/BlogSections';
-import { articles, articleCategories, formatArticleDate, readingTime } from '../data/articles';
+import { ArticleCard, ProjectBlock } from '../components/BlogSections';
+import { articles, articleCategories, type Article } from '../data/articles';
 import { SHOW_BLOG } from '../config';
+
+const CATEGORY_LABELS: Record<string, string> = {
+  'Tout': 'Tous les conseils',
+  'Rideaux': 'Rideaux',
+  'Stores': 'Stores',
+};
 
 export default function Conseils() {
   const [activeCategory, setActiveCategory] = useState<(typeof articleCategories)[number]>('Tout');
-  const visibleArticles = articles;
   const filteredArticles = useMemo(
-    () => activeCategory === 'Tout' ? visibleArticles : visibleArticles.filter((article) => article.category === activeCategory),
+    () => activeCategory === 'Tout' ? articles : articles.filter((article) => article.category === activeCategory),
     [activeCategory],
   );
-  const featuredArticle = visibleArticles[0];
-  const latestArticles = filteredArticles.filter((article) => article.slug !== featuredArticle.slug);
+  const featuredArticle: Article | undefined = activeCategory === 'Tout' ? filteredArticles[0] : undefined;
+  const gridArticles = featuredArticle ? filteredArticles.slice(1) : filteredArticles;
 
   return (
-    <div className="bg-[var(--linen)]">
+    <main className="bg-white">
       <Seo title="Conseils & inspirations — Nuances Décoration" description="Les conseils de l'équipe Nuances Décoration pour choisir vos tissus, prendre vos mesures et préparer votre projet sur mesure." path="/conseils" noIndex={!SHOW_BLOG} />
-      <section className="bg-[var(--deep)] px-6 py-14 md:px-12 md:py-20">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-20 items-center">
-          <h1 className="font-['FreeSerif'] font-black text-[46px] md:text-[68px] text-[var(--linen)] leading-[0.96]">Les conseils de l’équipe</h1>
-          <p className="font-['MaisonNeue'] font-light text-[14px] text-[var(--linen)] leading-[1.8] max-w-md md:justify-self-end">Ce que nous apprenons chaque jour en coupant, en cousant et en posant. Des conseils concrets pour habiller vos fenêtres et vos assises.</p>
-        </div>
-      </section>
 
-      <div className="max-w-6xl mx-auto px-6 md:px-12">
-        <nav className="flex gap-7 md:gap-8 overflow-x-auto scrollbar-hide border-b border-[var(--pale)] py-6" aria-label="Filtrer les articles">
+      <section className="bg-[#F8F4F0] px-6 pt-14 pb-10 md:pt-20 md:pb-12 text-center">
+        <h1 className="font-['FreeSerif'] font-bold text-[40px] md:text-[56px] text-[#3D2314] leading-[1.05]">Les conseils de l’équipe</h1>
+        <div className="w-16 h-[3px] bg-[#A0716B] mx-auto mt-6 mb-8" aria-hidden="true" />
+        <nav className="flex justify-center gap-8 md:gap-10 flex-wrap" aria-label="Filtrer les articles">
           {articleCategories.map((category) => (
-            <button key={category} onClick={() => setActiveCategory(category)} className={`shrink-0 bg-transparent border-0 p-0 font-['MaisonNeue'] font-bold text-[9px] tracking-[2px] uppercase cursor-pointer ${activeCategory === category ? 'text-[var(--moka)] border-b-2 border-[var(--primary)] pb-3 -mb-[25px]' : 'text-[var(--warm)]'}`}>
-              {category}
+            <button
+              key={category}
+              onClick={() => setActiveCategory(category)}
+              className={`bg-transparent border-0 p-0 pb-2 cursor-pointer font-['DM_Sans'] text-[13px] tracking-[0.08em] transition-colors ${
+                activeCategory === category
+                  ? 'text-[#3D2314] font-medium border-b-2 border-[#3D2314]'
+                  : 'text-[#6B5E59] border-b-2 border-transparent hover:text-[#3D2314]'
+              }`}
+            >
+              {CATEGORY_LABELS[category] ?? category}
             </button>
           ))}
         </nav>
+      </section>
 
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 py-8 md:py-10 items-center">
-          <Link to={`/conseils/${featuredArticle.slug}`} className="relative block overflow-hidden aspect-[4/3] group">
-            <img src={featuredArticle.heroCard} alt={featuredArticle.heroImageAlt} width={featuredArticle.cardWidth} height={featuredArticle.cardHeight} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-          </Link>
-          <div>
-            <p className="font-['MaisonNeue'] font-bold text-[9px] tracking-[2px] uppercase text-[var(--primary)] mb-5">À LA UNE <span className="mx-2">—</span> {featuredArticle.category}</p>
-            <h2 className="font-['FreeSerif'] font-black text-[34px] md:text-[42px] text-[var(--moka)] leading-[1.03] mb-5"><Link to={`/conseils/${featuredArticle.slug}`} className="no-underline text-inherit hover:text-[var(--primary)] transition-colors">{featuredArticle.title}</Link></h2>
-            <p className="font-['MaisonNeue'] font-light text-[14px] text-[var(--charcoal)] leading-[1.7] mb-5">{featuredArticle.lead}</p>
-            <div className="flex items-center gap-5"><span className="font-['MaisonNeue'] font-light text-[11px] text-[var(--primary)]">{formatArticleDate(featuredArticle.datePublished)} · {readingTime(featuredArticle)}</span><Link to={`/conseils/${featuredArticle.slug}`} className="font-['MaisonNeue'] font-bold text-[10px] tracking-[2px] uppercase text-[var(--moka)] border-b border-[var(--primary)] pb-1 no-underline">LIRE L’ARTICLE</Link></div>
-          </div>
-        </section>
+      <div className="max-w-6xl mx-auto px-6 md:px-12 py-10 md:py-14">
+        {featuredArticle && (
+          <section aria-label="Article à la une" className="bg-[#F8F4F0] mb-12 md:mb-16">
+            <div className="grid grid-cols-1 md:grid-cols-2 items-center">
+              <Link to={`/conseils/${featuredArticle.slug}`} className="relative block overflow-hidden aspect-[3/2] md:aspect-auto md:h-full group" aria-label={featuredArticle.title}>
+                <img
+                  src={featuredArticle.heroCard}
+                  alt={featuredArticle.heroImageAlt}
+                  width={featuredArticle.cardWidth}
+                  height={featuredArticle.cardHeight}
+                  style={featuredArticle.slug === 'longueur-rideaux-tombe' ? { objectPosition: 'center bottom' } : undefined}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </Link>
+              <div className="p-8 md:p-12 text-center md:text-left">
+                <span className="block font-['DM_Sans'] font-medium text-[11px] tracking-[0.2em] uppercase text-[#A0716B] mb-4">{featuredArticle.category}</span>
+                <h2 className="font-['FreeSerif'] font-bold text-[30px] md:text-[38px] text-[#3D2314] leading-[1.1] mb-5">
+                  <Link to={`/conseils/${featuredArticle.slug}`} className="no-underline text-inherit hover:text-[#A0716B] transition-colors">{featuredArticle.title}</Link>
+                </h2>
+                <p className="font-['DM_Sans'] text-[15px] text-[#6B5E59] leading-[1.7] mb-6">{featuredArticle.lead}</p>
+                <Link to={`/conseils/${featuredArticle.slug}`} className="inline-block font-['DM_Sans'] font-medium text-[11px] tracking-[0.2em] uppercase text-[#3D2314] border-b border-[#A0716B] pb-1 no-underline hover:text-[#A0716B] transition-colors">LIRE L'ARTICLE</Link>
+              </div>
+            </div>
+          </section>
+        )}
 
-        <section className="py-8 md:py-10">
-          <div className="flex items-baseline justify-between mb-7"><h2 className="font-['FreeSerif'] font-black text-[32px] md:text-[40px] text-[var(--moka)]">Derniers articles</h2><span className="font-['MaisonNeue'] text-[11px] text-[var(--primary)]">{filteredArticles.length} articles</span></div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-7">
-            {latestArticles.map((article) => <ArticleCard key={article.slug} article={article} />)}
-          </div>
-          {latestArticles.length === 0 && <p className="font-['MaisonNeue'] text-[14px] text-[var(--warm)] py-8">Aucun article dans cette catégorie.</p>}
-          <div className="hidden md:flex justify-center items-center gap-7 py-14"><span className="bg-[var(--moka)] text-[var(--linen)] px-4 py-3 font-['MaisonNeue'] font-bold text-[11px]">1</span><button className="bg-transparent border-0 font-['MaisonNeue'] text-[12px] text-[var(--moka)] cursor-pointer">2</button><button className="bg-transparent border-0 font-['MaisonNeue'] text-[12px] text-[var(--moka)] cursor-pointer">3</button><button className="bg-transparent border-0 border-b border-[var(--primary)] pb-1 font-['MaisonNeue'] font-bold text-[10px] tracking-[2px] uppercase text-[var(--moka)] cursor-pointer">PAGE SUIVANTE</button></div>
-          <button className="md:hidden w-full border border-[var(--moka)] bg-transparent py-4 font-['MaisonNeue'] font-bold text-[10px] tracking-[2px] uppercase text-[var(--moka)]">VOIR PLUS D’ARTICLES</button>
+        <section aria-label="Tous les conseils">
+          {gridArticles.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12">
+              {gridArticles.map((article) => <ArticleCard key={article.slug} article={article} />)}
+            </div>
+          ) : (
+            <p className="font-['DM_Sans'] text-[15px] text-[#6B5E59] py-8 text-center">Aucun article dans cette rubrique pour le moment.</p>
+          )}
         </section>
       </div>
 
       <ProjectBlock />
-      <ReassuranceStrip />
-    </div>
+    </main>
   );
 }
