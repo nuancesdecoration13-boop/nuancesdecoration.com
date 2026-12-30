@@ -1,35 +1,83 @@
-import { useMemo } from 'react';
+import { Fragment, useMemo, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Seo from '../components/Seo';
-import { ArticleCard, ProjectBlock, ReassuranceStrip } from '../components/BlogSections';
-import { articles, getArticle, type ArticleBodyBlock } from '../data/articles';
+import { ProjectBlock, ReassuranceStrip, ArticleCard } from '../components/BlogSections';
+import { formatArticleDate, getArticle, readingTime, type Article, type ArticleBodyBlock, type FaqItem } from '../data/articles';
 import { SHOW_BLOG } from '../config';
-import { useBlogVisibility } from '../lib/blogVisibility';
+
+function renderInline(text: string): ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, index) => {
+    const boldMatch = /^\*\*([^*]+)\*\*$/.exec(part);
+    if (boldMatch) return <strong key={index} className="font-bold text-[var(--moka)]">{boldMatch[1]}</strong>;
+    const linkMatch = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      return href.startsWith('/')
+        ? <Link key={index} to={href} className="text-[var(--moka)] underline underline-offset-[3px] decoration-[var(--primary)]">{label}</Link>
+        : <a key={index} href={href} className="text-[var(--moka)] underline underline-offset-[3px] decoration-[var(--primary)]">{label}</a>;
+    }
+    return <Fragment key={index}>{part}</Fragment>;
+  });
+}
 
 function BodyBlock({ block }: { block: ArticleBodyBlock }) {
-  if (block.type === 'heading') return <h2 id={block.id} className="font-['FreeSerif'] font-black text-[28px] md:text-[34px] text-[var(--moka)] leading-[1.1] mt-10 mb-4 scroll-mt-32">{block.content}</h2>;
-  if (block.type === 'paragraph') return <p className="font-['MaisonNeue'] font-light text-[15px] text-[var(--charcoal)] leading-[1.8] mb-5">{block.content}</p>;
-  if (block.type === 'definition') return <div className="bg-[var(--grege-p)] px-6 py-5 my-8"><p className="font-['MaisonNeue'] font-bold text-[9px] tracking-[2px] uppercase text-[var(--primary)] mb-2">LE MOT JUSTE</p><p className="font-['MaisonNeue'] font-light text-[14px] text-[var(--charcoal)] leading-[1.7]"><strong className="font-bold text-[var(--moka)]">{block.word}</strong> — {block.content}</p></div>;
-  if (block.type === 'quote') return <figure className="my-10 border-y border-[var(--primary)] py-7 text-center"><blockquote className="font-['FreeSerif'] text-[25px] md:text-[32px] text-[var(--moka)] leading-[1.15]">“{block.content}”</blockquote><figcaption className="font-['MaisonNeue'] font-bold text-[9px] tracking-[2px] uppercase text-[var(--primary)] mt-4">{block.signature}</figcaption></figure>;
-  if (block.type === 'comparison') return <div className="overflow-x-auto my-8"><table className="w-full min-w-[480px] border-collapse font-['MaisonNeue'] text-[13px] text-[var(--charcoal)]"><thead><tr className="border-b border-[var(--moka)]">{block.headers.map((header) => <th key={header} className="text-left font-bold text-[9px] tracking-[2px] uppercase text-[var(--primary)] py-3 pr-5">{header}</th>)}</tr></thead><tbody>{block.rows.map((row, index) => <tr key={index} className="border-b border-[var(--pale)]">{row.map((cell) => <td key={cell} className="py-3 pr-5">{cell}</td>)}</tr>)}</tbody></table></div>;
-  if (block.type === 'advice') return <aside className="border border-[var(--moka)] px-6 py-5 my-8"><p className="font-['MaisonNeue'] font-bold text-[9px] tracking-[2px] uppercase text-[var(--moka)] mb-2">LE CONSEIL DE L’ATELIER</p><p className="font-['MaisonNeue'] font-light text-[14px] text-[var(--charcoal)] leading-[1.7]">{block.content}</p></aside>;
-  return <div className="grid grid-cols-1 sm:grid-cols-[150px_1fr] border border-[var(--pale)] my-10"><img src={block.image} alt="" className="w-full h-40 sm:h-full object-cover" /><div className="p-5"><p className="font-['MaisonNeue'] font-bold text-[9px] tracking-[2px] uppercase text-[var(--primary)] mb-2">NOTRE SAVOIR-FAIRE</p><h3 className="font-['FreeSerif'] font-black text-[24px] text-[var(--moka)] leading-[1.1] mb-2"><Link to={block.categoryLink} className="no-underline text-inherit hover:text-[var(--primary)]">{block.title}</Link></h3><p className="font-['MaisonNeue'] font-light text-[13px] leading-[1.6] text-[var(--charcoal)] mb-4">{block.content}</p><Link to="/contact" className="inline-block bg-[var(--moka)] text-[var(--linen)] px-4 py-3 no-underline font-['MaisonNeue'] font-bold text-[9px] tracking-[2px] uppercase">DEMANDER UN DEVIS</Link></div></div>;
+  if (block.type === 'h2') return <h2 id={block.id} className="font-['FreeSerif'] font-black text-[28px] md:text-[34px] text-[var(--moka)] leading-[1.1] mt-10 mb-4 scroll-mt-32">{renderInline(block.text)}</h2>;
+  if (block.type === 'h3') return <h3 className="font-['FreeSerif'] font-bold text-[21px] md:text-[24px] text-[var(--moka)] leading-[1.2] mt-7 mb-3">{renderInline(block.text)}</h3>;
+  if (block.type === 'p') return <p className="font-['MaisonNeue'] font-light text-[15px] text-[var(--charcoal)] leading-[1.8] mb-5">{renderInline(block.text)}</p>;
+  return null;
+}
+
+function FaqSection({ items }: { items: FaqItem[] }) {
+  return (
+    <div className="mt-10">
+      <h2 className="font-['FreeSerif'] font-black text-[28px] md:text-[34px] text-[var(--moka)] leading-[1.1] mb-4">Questions fréquentes</h2>
+      {items.map((item) => (
+        <div key={item.q} className="mb-5">
+          <h3 className="font-['FreeSerif'] font-bold text-[21px] md:text-[24px] text-[var(--moka)] leading-[1.2] mb-2">{item.q}</h3>
+          {item.a.map((paragraph, index) => <p key={index} className="font-['MaisonNeue'] font-light text-[15px] text-[var(--charcoal)] leading-[1.8] mb-3">{renderInline(paragraph)}</p>)}
+        </div>
+      ))}
+    </div>
+  );
 }
 
 export default function Article() {
   const { articleSlug = '' } = useParams();
-  const isBlogVisible = useBlogVisibility();
-  const article = getArticle(articleSlug, isBlogVisible);
-  const relatedArticles = useMemo(() => article ? article.relatedArticles.map((slug) => getArticle(slug, isBlogVisible)).filter((relatedArticle): relatedArticle is NonNullable<typeof relatedArticle> => Boolean(relatedArticle)).slice(0, 3) : [], [article, isBlogVisible]);
+  const article = getArticle(articleSlug);
+
+  const relatedArticles = useMemo(
+    () => (article ? article.related.map((slug) => getArticle(slug)).filter((relatedArticle): relatedArticle is Article => Boolean(relatedArticle)).slice(0, 3) : []),
+    [article],
+  );
 
   if (!article) return <div className="min-h-[50vh] bg-[var(--linen)] px-6 py-20 text-center"><h1 className="font-['FreeSerif'] text-4xl text-[var(--moka)]">Article introuvable</h1><Link to="/conseils" className="inline-block mt-6 font-['MaisonNeue'] font-bold text-[10px] tracking-[2px] uppercase text-[var(--moka)] border-b border-[var(--primary)] pb-1 no-underline">TOUS LES CONSEILS</Link></div>;
 
-  const headings = article.body.filter((block): block is Extract<ArticleBodyBlock, { type: 'heading' }> => block.type === 'heading');
-  return <div className="bg-[var(--linen)]"><Seo title={`${article.title} — Nuances Décoration`} description={article.excerpt} path={`/conseils/${article.slug}`} noIndex={!SHOW_BLOG} />
+  const headings = article.blocks.filter((block): block is Extract<ArticleBodyBlock, { type: 'h2' }> => block.type === 'h2');
+
+  const body = (() => {
+    const rendered: ReactNode[] = [];
+    let faqDone = false;
+    article.blocks.forEach((block, index) => {
+      if (block.type === 'faq') {
+        if (article.faq.length > 0 && !faqDone) {
+          rendered.push(<FaqSection key={`faq-${index}`} items={article.faq} />);
+          faqDone = true;
+        }
+        return;
+      }
+      rendered.push(<BodyBlock key={`${block.type}-${index}`} block={block} />);
+    });
+    return rendered;
+  })();
+
+  const dateLine = formatArticleDate(article.datePublished) + (article.dateModified !== article.datePublished ? ` · mis à jour le ${formatArticleDate(article.dateModified)}` : '');
+
+  return <div className="bg-[var(--linen)]"><Seo title={`${article.seoTitle} — Nuances Décoration`} description={article.metaDescription} path={`/conseils/${article.slug}`} noIndex={!SHOW_BLOG} />
     <div className="max-w-6xl mx-auto px-6 md:px-12 py-8 md:py-12"><nav className="font-['MaisonNeue'] text-[10px] text-[var(--primary)] mb-12" aria-label="Fil d’Ariane"><Link to="/" className="no-underline text-inherit">Accueil</Link><span className="mx-2">/</span><Link to="/conseils" className="no-underline text-inherit">Conseils</Link><span className="mx-2">/</span><span className="text-[var(--moka)]">{article.category}</span></nav>
-      <header className="text-center max-w-4xl mx-auto mb-12"><p className="font-['MaisonNeue'] font-bold text-[9px] tracking-[3px] uppercase text-[var(--primary)] mb-5">{article.category}</p><h1 className="font-['FreeSerif'] font-black text-[44px] md:text-[64px] text-[var(--moka)] leading-[0.98] mb-6">{article.title}</h1><p className="font-['MaisonNeue'] font-light text-[16px] text-[var(--charcoal)] leading-[1.7] max-w-2xl mx-auto mb-5">{article.excerpt}</p><p className="font-['MaisonNeue'] text-[11px] text-[var(--primary)]">Par l’équipe Nuances Décoration <span className="mx-2">·</span> {article.date} <span className="mx-2">·</span> {article.readingTime}</p></header>
-      <figure className="mb-12"><div className="relative aspect-[16/7] overflow-hidden"><img src={article.image} alt={article.title} className="absolute inset-0 w-full h-full object-cover" /></div><figcaption className="font-['MaisonNeue'] text-[10px] text-[var(--primary)] mt-2">{article.imageCaption}</figcaption></figure>
-      <div className="grid grid-cols-1 lg:grid-cols-[205px_1fr] gap-10 lg:gap-14 max-w-5xl mx-auto"><aside className="hidden lg:block"><div className="sticky top-32 border-t-2 border-[var(--primary)] pt-4"><p className="font-['MaisonNeue'] font-bold text-[9px] tracking-[2px] uppercase text-[var(--moka)] mb-5">DANS CET ARTICLE</p><nav className="space-y-3">{headings.map((heading, index) => <a key={heading.id} href={`#${heading.id}`} className={`block font-['MaisonNeue'] text-[11px] leading-[1.35] no-underline ${index === 0 ? 'font-bold text-[var(--moka)]' : 'text-[var(--primary)] hover:text-[var(--moka)]'}`}>{heading.content}</a>)}</nav><div className="border-t border-[var(--pale)] mt-8 pt-5"><p className="font-['MaisonNeue'] font-bold text-[9px] tracking-[2px] uppercase text-[var(--moka)] mb-4">PARTAGER</p><div className="flex flex-wrap gap-x-4 gap-y-2"><button className="bg-transparent border-0 p-0 font-['MaisonNeue'] text-[11px] text-[var(--primary)] cursor-pointer">Pinterest</button><button className="bg-transparent border-0 p-0 font-['MaisonNeue'] text-[11px] text-[var(--primary)] cursor-pointer">Facebook</button><button className="bg-transparent border-0 p-0 font-['MaisonNeue'] text-[11px] text-[var(--primary)] cursor-pointer">Copier le lien</button></div></div></div></aside><article>{article.body.map((block, index) => <BodyBlock key={`${block.type}-${index}`} block={block} />)}<div className="flex flex-wrap gap-2 mt-12">{article.tags.map((tag) => <span key={tag} className="border border-[var(--primary)] px-3 py-2 font-['MaisonNeue'] text-[9px] tracking-[1px] uppercase text-[var(--primary)]">{tag}</span>)}</div></article></div>
+      <header className="text-center max-w-4xl mx-auto mb-12"><p className="font-['MaisonNeue'] font-bold text-[9px] tracking-[3px] uppercase text-[var(--primary)] mb-5">{article.category}</p><h1 className="font-['FreeSerif'] font-black text-[38px] md:text-[56px] text-[var(--moka)] leading-[1.02] mb-6">{article.title}</h1><p className="font-['MaisonNeue'] font-light text-[16px] text-[var(--charcoal)] leading-[1.7] max-w-2xl mx-auto mb-5">{article.lead}</p><p className="font-['MaisonNeue'] text-[11px] text-[var(--primary)]">Par {article.authorName} <span className="mx-2">·</span> {dateLine} <span className="mx-2">·</span> {readingTime(article)}</p></header>
+      <figure className="mb-12"><div className="relative aspect-[16/7] overflow-hidden"><img src={article.heroImage} alt={article.heroImageAlt} className="absolute inset-0 w-full h-full object-cover" /></div></figure>
+      <div className="grid grid-cols-1 lg:grid-cols-[205px_1fr] gap-10 lg:gap-14 max-w-5xl mx-auto"><aside className="hidden lg:block"><div className="sticky top-32 border-t-2 border-[var(--primary)] pt-4"><p className="font-['MaisonNeue'] font-bold text-[9px] tracking-[2px] uppercase text-[var(--moka)] mb-5">DANS CET ARTICLE</p><nav className="space-y-3">{headings.map((heading, index) => <a key={heading.id} href={`#${heading.id}`} className={`block font-['MaisonNeue'] text-[11px] leading-[1.35] no-underline ${index === 0 ? 'font-bold text-[var(--moka)]' : 'text-[var(--primary)] hover:text-[var(--moka)]'}`}>{heading.text}</a>)}</nav></div></aside><article>{article.intro.map((paragraph, index) => <p key={`intro-${index}`} className="font-['MaisonNeue'] font-light text-[15px] text-[var(--charcoal)] leading-[1.8] mb-5">{renderInline(paragraph)}</p>)}{body}{article.conclusion.map((paragraph, index) => <p key={`conclusion-${index}`} className="font-['MaisonNeue'] font-light text-[15px] text-[var(--charcoal)] leading-[1.8] mb-5">{renderInline(paragraph)}</p>)}</article></div>
     </div>
     <section className="max-w-6xl mx-auto px-6 md:px-12 py-14 md:py-20"><div className="flex items-baseline justify-between mb-8"><h2 className="font-['FreeSerif'] font-black text-[34px] text-[var(--moka)]">À lire aussi</h2><Link to="/conseils" className="font-['MaisonNeue'] font-bold text-[10px] tracking-[2px] uppercase text-[var(--moka)] border-b border-[var(--primary)] pb-1 no-underline">TOUS LES CONSEILS</Link></div><div className="grid grid-cols-1 md:grid-cols-3 gap-8">{relatedArticles.map((relatedArticle) => <ArticleCard key={relatedArticle.slug} article={relatedArticle} />)}</div></section>
     <ProjectBlock />

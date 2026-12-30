@@ -1,21 +1,22 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Ruler, Scissors, Sparkles, Waves } from 'lucide-react';
+import { formatArticleDate, readingTime, type Article } from '../data/articles';
 
-export function ArticleCard({ article, compact = false }: { article: { title: string; slug: string; category: string; excerpt?: string; date?: string; readingTime: string; image: string; imageCaption?: string }; compact?: boolean }) {
+export function ArticleCard({ article, compact = false }: { article: Article; compact?: boolean }) {
   return (
     <article className={compact ? 'flex gap-4 group' : 'group'}>
       <Link to={`/conseils/${article.slug}`} className={compact ? 'relative block w-28 h-24 shrink-0 overflow-hidden' : 'relative block overflow-hidden aspect-[4/3] mb-5'}>
-        <img src={article.image} alt={article.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-        {!compact && article.imageCaption && <span className="absolute bottom-2 left-2 bg-[var(--linen)] px-2 py-1 font-['MaisonNeue'] text-[9px] text-[var(--charcoal)]">{article.imageCaption}</span>}
+        <img src={article.heroImage} alt={article.heroImageAlt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        {!compact && <span className="absolute bottom-2 left-2 bg-[var(--linen)] px-2 py-1 font-['MaisonNeue'] text-[9px] text-[var(--charcoal)]">{article.category}</span>}
       </Link>
       <div className={compact ? 'min-w-0' : ''}>
         <span className="font-['MaisonNeue'] font-bold text-[9px] tracking-[2px] uppercase text-[var(--primary)]">{article.category}</span>
         <h3 className={`${compact ? 'text-[19px] mt-2 mb-2' : 'text-[24px] mt-3 mb-3'} font-['FreeSerif'] font-black text-[var(--moka)] leading-[1.08]`}>
           <Link to={`/conseils/${article.slug}`} className="no-underline text-inherit transition-colors hover:text-[var(--primary)]">{article.title}</Link>
         </h3>
-        {!compact && article.excerpt && <p className="font-['MaisonNeue'] font-light text-[13px] text-[var(--charcoal)] leading-[1.65] mb-4">{article.excerpt}</p>}
-        <p className="font-['MaisonNeue'] font-light text-[11px] text-[var(--primary)]">{article.date && `${article.date} · `}{article.readingTime}</p>
+        {!compact && <p className="font-['MaisonNeue'] font-light text-[13px] text-[var(--charcoal)] leading-[1.65] mb-4">{article.lead}</p>}
+        <p className="font-['MaisonNeue'] font-light text-[11px] text-[var(--primary)]">{formatArticleDate(article.datePublished)} · {readingTime(article)}</p>
       </div>
     </article>
   );

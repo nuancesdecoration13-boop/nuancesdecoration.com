@@ -2,17 +2,15 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import { ArticleCard, ProjectBlock, ReassuranceStrip } from '../components/BlogSections';
-import { articles, articleCategories } from '../data/articles';
+import { articles, articleCategories, formatArticleDate, readingTime } from '../data/articles';
 import { SHOW_BLOG } from '../config';
-import { useBlogVisibility } from '../lib/blogVisibility';
 
 export default function Conseils() {
   const [activeCategory, setActiveCategory] = useState<(typeof articleCategories)[number]>('Tout');
-  const isBlogVisible = useBlogVisibility();
-  const visibleArticles = articles.filter((article) => isBlogVisible || article.status === 'publié');
+  const visibleArticles = articles;
   const filteredArticles = useMemo(
     () => activeCategory === 'Tout' ? visibleArticles : visibleArticles.filter((article) => article.category === activeCategory),
-    [activeCategory, isBlogVisible],
+    [activeCategory],
   );
   const featuredArticle = visibleArticles[0];
   const latestArticles = filteredArticles.filter((article) => article.slug !== featuredArticle.slug);
@@ -38,14 +36,13 @@ export default function Conseils() {
 
         <section className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 py-8 md:py-10 items-center">
           <Link to={`/conseils/${featuredArticle.slug}`} className="relative block overflow-hidden aspect-[4/3] group">
-            <img src={featuredArticle.image} alt={featuredArticle.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            <span className="absolute bottom-3 left-3 bg-[var(--linen)] px-2 py-1 font-['MaisonNeue'] text-[9px] text-[var(--charcoal)]">{featuredArticle.imageCaption}</span>
+            <img src={featuredArticle.heroImage} alt={featuredArticle.heroImageAlt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
           </Link>
           <div>
             <p className="font-['MaisonNeue'] font-bold text-[9px] tracking-[2px] uppercase text-[var(--primary)] mb-5">À LA UNE <span className="mx-2">—</span> {featuredArticle.category}</p>
             <h2 className="font-['FreeSerif'] font-black text-[34px] md:text-[42px] text-[var(--moka)] leading-[1.03] mb-5"><Link to={`/conseils/${featuredArticle.slug}`} className="no-underline text-inherit hover:text-[var(--primary)] transition-colors">{featuredArticle.title}</Link></h2>
-            <p className="font-['MaisonNeue'] font-light text-[14px] text-[var(--charcoal)] leading-[1.7] mb-5">{featuredArticle.excerpt}</p>
-            <div className="flex items-center gap-5"><span className="font-['MaisonNeue'] font-light text-[11px] text-[var(--primary)]">{featuredArticle.date} · {featuredArticle.readingTime}</span><Link to={`/conseils/${featuredArticle.slug}`} className="font-['MaisonNeue'] font-bold text-[10px] tracking-[2px] uppercase text-[var(--moka)] border-b border-[var(--primary)] pb-1 no-underline">LIRE L’ARTICLE</Link></div>
+            <p className="font-['MaisonNeue'] font-light text-[14px] text-[var(--charcoal)] leading-[1.7] mb-5">{featuredArticle.lead}</p>
+            <div className="flex items-center gap-5"><span className="font-['MaisonNeue'] font-light text-[11px] text-[var(--primary)]">{formatArticleDate(featuredArticle.datePublished)} · {readingTime(featuredArticle)}</span><Link to={`/conseils/${featuredArticle.slug}`} className="font-['MaisonNeue'] font-bold text-[10px] tracking-[2px] uppercase text-[var(--moka)] border-b border-[var(--primary)] pb-1 no-underline">LIRE L’ARTICLE</Link></div>
           </div>
         </section>
 
