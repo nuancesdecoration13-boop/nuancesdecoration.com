@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import CategoryPage from './CategoryPage';
+import FaqSection from '../components/FaqSection';
+import { buildFaqJsonLd } from '../data/faqs';
 
 
 const steps = [
@@ -141,6 +143,7 @@ export default function Professionnels() {
             </div>
           </section>
           <WorkingMethod />
+          <FaqSection pageKey="professionnels" />
           <section className="px-6 py-12 md:px-12 md:py-20 flex flex-col sm:flex-row justify-center gap-3">
             <Link
               to="/contact"
@@ -157,6 +160,8 @@ export default function Professionnels() {
           </section>
         </div>
       }
+      faqPageKey={undefined}
+      extraJsonLd={buildFaqJsonLd('professionnels')}
     />
   );
 }

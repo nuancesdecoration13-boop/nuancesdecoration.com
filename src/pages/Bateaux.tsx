@@ -2,6 +2,7 @@ import CategoryPage from './CategoryPage';
 import { drawNautical } from '../utils/canvasDrawing';
 import RealisationsGrid from '../components/RealisationsGrid';
 import { bateauxGallery } from '../data/galleryItems';
+import { buildFaqJsonLd } from '../data/faqs';
 
 export default function Bateaux() {
   return (
@@ -25,6 +26,8 @@ export default function Bateaux() {
       heroAlt="Sellerie bateau sur mesure – Nuances Décoration"
       heroDraw={drawNautical}
       extraContent={<RealisationsGrid items={bateauxGallery} />}
+      faqPageKey="bateau"
+      extraJsonLd={buildFaqJsonLd('bateau')}
     />
   );
 }

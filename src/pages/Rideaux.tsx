@@ -4,6 +4,7 @@ import { drawFolds, drawWeave } from '../utils/canvasDrawing';
 import RealisationsGrid from '../components/RealisationsGrid';
 import RideauxConfigurator from '../components/RideauxConfigurator';
 import { rideauxGallery } from '../data/galleryItems';
+import { buildFaqJsonLd } from '../data/faqs';
 
 export default function Rideaux() {
   return (
@@ -54,6 +55,8 @@ export default function Rideaux() {
           <RealisationsGrid items={rideauxGallery} />
         </div>
       }
+      faqPageKey="rideaux"
+      extraJsonLd={buildFaqJsonLd('rideaux')}
     />
   );
 }

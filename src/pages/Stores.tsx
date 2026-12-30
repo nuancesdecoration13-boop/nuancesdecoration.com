@@ -3,6 +3,7 @@ import { drawWeave, drawFolds } from '../utils/canvasDrawing';
 import RealisationsGrid from '../components/RealisationsGrid';
 import StoresConfigurator from '../components/StoresConfigurator';
 import { storesGallery } from '../data/galleryItems';
+import { buildFaqJsonLd } from '../data/faqs';
 
 export default function Stores() {
   return (
@@ -39,6 +40,8 @@ export default function Stores() {
           <RealisationsGrid items={storesGallery} />
         </>
       }
+      faqPageKey="stores"
+      extraJsonLd={buildFaqJsonLd('stores')}
     />
   );
 }

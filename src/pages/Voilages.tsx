@@ -3,6 +3,7 @@ import { drawSheer, drawWeave } from '../utils/canvasDrawing';
 import RealisationsGrid from '../components/RealisationsGrid';
 import VoilagesConfigurator from '../components/VoilagesConfigurator';
 import { rideauxGallery } from '../data/galleryItems';
+import { buildFaqJsonLd } from '../data/faqs';
 
 export default function Voilages() {
   return (
@@ -38,6 +39,8 @@ export default function Voilages() {
           <RealisationsGrid items={rideauxGallery} />
         </>
       }
+      faqPageKey="voilages"
+      extraJsonLd={buildFaqJsonLd('voilages')}
     />
   );
 }

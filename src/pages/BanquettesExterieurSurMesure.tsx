@@ -3,6 +3,7 @@ import { drawNautical, drawWeave } from '../utils/canvasDrawing';
 import RealisationsGrid from '../components/RealisationsGrid';
 import { outdoorGallery } from '../data/galleryItems';
 import BanquettesConfigurator from '../components/BanquettesConfigurator';
+import { buildFaqJsonLd } from '../data/faqs';
 
 export default function BanquettesExterieurSurMesure() {
   return (
@@ -39,6 +40,8 @@ export default function BanquettesExterieurSurMesure() {
           <RealisationsGrid items={outdoorGallery} />
         </>
       }
+      faqPageKey="exterieur"
+      extraJsonLd={buildFaqJsonLd('exterieur')}
     />
   );
 }

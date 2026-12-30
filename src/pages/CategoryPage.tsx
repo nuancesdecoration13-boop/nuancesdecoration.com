@@ -3,6 +3,7 @@ import CanvasImage from '../components/CanvasImage';
 import Seo from '../components/Seo';
 import CategoryDiscoverySection, { DiscoveryCard } from '../components/CategoryDiscoverySection';
 import { ProjectBlock, ReassuranceStrip } from '../components/BlogSections';
+import FaqSection from '../components/FaqSection';
 
 interface CategoryPageProps {
   title: string;
@@ -25,6 +26,8 @@ interface CategoryPageProps {
   seoTitle?: string;
   seoDescription?: string;
   h1Suffix?: string;
+  faqPageKey?: string;
+  extraJsonLd?: object;
 }
 
 function truncateAtSentence(text: string, max: number): string {
@@ -56,6 +59,8 @@ export default function CategoryPage({
   seoTitle,
   seoDescription,
   h1Suffix,
+  faqPageKey,
+  extraJsonLd,
 }: CategoryPageProps) {
   const { pathname } = useLocation();
   const finalSeoTitle = seoTitle ?? `${title} sur mesure — Nuances Décoration`;
@@ -63,7 +68,7 @@ export default function CategoryPage({
 
   return (
     <>
-    <Seo title={finalSeoTitle} description={finalSeoDescription} path={pathname} />
+    <Seo title={finalSeoTitle} description={finalSeoDescription} path={pathname} jsonLd={extraJsonLd} />
     <div className="min-h-screen">
       <section className="grid grid-cols-1 md:grid-cols-2 min-h-[60vh] bg-[var(--grege-p)]">
         <div className="flex flex-col justify-center px-8 py-16 md:px-16 md:py-20 order-2 md:order-1">
@@ -167,6 +172,8 @@ export default function CategoryPage({
           <ReassuranceStrip />
         </>
       )}
+
+      {faqPageKey && <FaqSection pageKey={faqPageKey} />}
     </div>
     </>
   );

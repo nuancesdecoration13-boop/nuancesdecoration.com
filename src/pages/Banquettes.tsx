@@ -4,6 +4,7 @@ import RealisationsGrid from '../components/RealisationsGrid';
 import { indoorGallery } from '../data/galleryItems';
 import CollectionMaisonPromo from '../components/CollectionMaisonPromo';
 import BanquettesConfigurator from '../components/BanquettesConfigurator';
+import { buildFaqJsonLd } from '../data/faqs';
 
 export default function Banquettes() {
   return (
@@ -41,6 +42,8 @@ export default function Banquettes() {
           <RealisationsGrid items={indoorGallery} after={<CollectionMaisonPromo />} />
         </>
       }
+      faqPageKey="banquettes"
+      extraJsonLd={buildFaqJsonLd('banquettes')}
     />
   );
 }
