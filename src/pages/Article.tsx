@@ -182,8 +182,8 @@ export default function Article() {
 
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,720px)] gap-10 lg:gap-14 justify-center items-start max-w-[1000px] mx-auto">
-          <aside className="lg:self-start">
-            <nav aria-label="Sommaire de l’article" className="lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto self-start border-l-2 border-[#A0716B] pl-5 mb-10 lg:mb-0">
+          <aside className="self-start lg:sticky lg:top-[172px] lg:max-h-[calc(100vh-150px)] lg:overflow-y-auto lg:mb-10 scrollbar-hide">
+            <nav aria-label="Sommaire de l’article" className="border-l-2 border-[#A0716B] pl-5">
               <p className="font-['MaisonNeue'] font-bold text-[12px] uppercase tracking-[2.5px] text-[#A0716B] mb-4">SOMMAIRE</p>
               <div className="space-y-3">
                 {headings.map((heading) => (
