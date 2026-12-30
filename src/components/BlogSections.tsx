@@ -4,7 +4,6 @@ import { Ruler, Scissors, Sparkles, Waves } from 'lucide-react';
 import { type Article } from '../data/articles';
 
 export function ArticleCard({ article }: { article: Article }) {
-  const isLongueur = article.slug === 'longueur-rideaux-tombe';
   return (
     <article className="group">
       <Link to={`/conseils/${article.slug}`} className="block no-underline">
@@ -15,7 +14,7 @@ export function ArticleCard({ article }: { article: Article }) {
             width={article.cardWidth}
             height={article.cardHeight}
             loading="lazy"
-            style={isLongueur ? { objectPosition: 'center bottom' } : undefined}
+            style={{ objectPosition: article.cardPosition }}
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>

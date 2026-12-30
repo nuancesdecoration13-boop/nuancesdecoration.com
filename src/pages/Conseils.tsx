@@ -61,7 +61,7 @@ export default function Conseils() {
                   alt={featuredArticle.heroImageAlt}
                   width={featuredArticle.cardWidth}
                   height={featuredArticle.cardHeight}
-                  style={featuredArticle.slug === 'longueur-rideaux-tombe' ? { objectPosition: 'center bottom' } : undefined}
+                  style={{ objectPosition: featuredArticle.cardPosition }}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </Link>

@@ -27,6 +27,8 @@ export interface Article {
   heroHeight: number;
   cardWidth: number;
   cardHeight: number;
+  heroPosition: string;
+  cardPosition: string;
   authorName: string;
   datePublished: string;
   dateModified: string;
@@ -66,12 +68,12 @@ type RawArticle = {
 // selon le texte alternatif (heroImageAlt) de chaque article.
 // Copies allégées (WebP) générées dans public/images/blog/ : 1600 px pour
 // l'en-tête d'article, 800 px pour les cartes.
-const BLOG_IMAGES: Record<string, { hero: string; card: string; heroWidth: number; heroHeight: number; cardWidth: number; cardHeight: number }> = {
-  'tetes-de-rideaux': { hero: 'images/blog/tetes-de-rideaux-1600.webp', card: 'images/blog/tetes-de-rideaux-800.webp', heroWidth: 875, heroHeight: 1313, cardWidth: 800, cardHeight: 1200 },
+const BLOG_IMAGES: Record<string, { hero: string; card: string; heroWidth: number; heroHeight: number; cardWidth: number; cardHeight: number; heroPosition?: string; cardPosition?: string }> = {
+  'tetes-de-rideaux': { hero: 'tetes-rideaux-anneaux-pinces.jpg', card: 'tetes-rideaux-anneaux-pinces-carte.jpg', heroWidth: 1600, heroHeight: 1600, cardWidth: 800, cardHeight: 800, heroPosition: 'center 62%', cardPosition: 'center 55%' },
   'types-de-stores': { hero: 'images/blog/types-de-stores-1600.webp', card: 'images/blog/types-de-stores-800.webp', heroWidth: 1067, heroHeight: 1600, cardWidth: 800, cardHeight: 1200 },
   'doublure-rideau': { hero: 'images/blog/doublure-rideau-1600.webp', card: 'images/blog/doublure-rideau-800.webp', heroWidth: 875, heroHeight: 1313, cardWidth: 800, cardHeight: 1200 },
   'tringle-ou-rail-rideaux': { hero: 'images/blog/tringle-ou-rail-rideaux-1600.webp', card: 'images/blog/tringle-ou-rail-rideaux-800.webp', heroWidth: 1080, heroHeight: 1350, cardWidth: 800, cardHeight: 1000 },
-  'longueur-rideaux-tombe': { hero: 'images/blog/longueur-rideaux-tombe-1600.webp', card: 'images/blog/longueur-rideaux-tombe-800.webp', heroWidth: 1000, heroHeight: 1500, cardWidth: 800, cardHeight: 1200 },
+  'longueur-rideaux-tombe': { hero: 'longueur-rideaux-mesure.jpg', card: 'longueur-rideaux-mesure-carte.jpg', heroWidth: 1600, heroHeight: 2400, cardWidth: 800, cardHeight: 1200 },
 };
 
 const rawArticles = (rawData as { articles: RawArticle[] }).articles;
@@ -95,6 +97,8 @@ export const articles: Article[] = rawArticles.map((raw) => {
     heroHeight: imgs.heroHeight,
     cardWidth: imgs.cardWidth,
     cardHeight: imgs.cardHeight,
+    heroPosition: imgs.heroPosition ?? 'center',
+    cardPosition: imgs.cardPosition ?? 'center',
     authorName: raw.authorName,
     datePublished: raw.datePublished,
     dateModified: raw.dateModified,
