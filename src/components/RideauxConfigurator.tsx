@@ -565,7 +565,7 @@ export default function RideauxConfigurator() {
   );
 
   return (
-    <section className="bg-[var(--linen)] px-0 pt-2 pb-6 md:px-12 md:pt-14 md:pb-16">
+    <section className="bg-white md:bg-[var(--linen)] px-0 pt-2 pb-0 md:px-12 md:pt-14 md:pb-16">
       <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 items-stretch">
         <img
           src={`${import.meta.env.BASE_URL}pose-installation.jpg`}
