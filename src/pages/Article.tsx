@@ -5,6 +5,8 @@ import { ArticleCard, ProjectBlock, RideauxPromoBlock } from '../components/Blog
 import { getArticle, type Article, type ArticleBodyBlock, type FaqItem } from '../data/articles';
 import { SHOW_BLOG } from '../config';
 
+const SITE_URL = 'https://nuancesdecoration.com';
+
 function renderInline(text: string): ReactNode {
   const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
   return parts.map((part, index) => {
@@ -74,7 +76,42 @@ export default function Article() {
 
   return (
     <main className="bg-white">
-      <Seo title={`${article.seoTitle} — Nuances Décoration`} description={article.metaDescription} path={`/conseils/${article.slug}`} noIndex={!SHOW_BLOG} image={article.heroImage} />
+      <Seo title={`${article.seoTitle} — Nuances Décoration`} description={article.metaDescription} path={`/conseils/${article.slug}`} noIndex={!SHOW_BLOG} image={article.heroImage} jsonLd={[
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: article.title,
+          description: article.metaDescription,
+          image: `${SITE_URL}${article.heroImage}`,
+          author: { '@type': 'Organization', name: 'Nuances Décoration' },
+          publisher: {
+            '@type': 'Organization',
+            name: 'Nuances Décoration',
+            logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo_final.png` },
+          },
+          datePublished: article.datePublished,
+          dateModified: article.dateModified,
+          mainEntityOfPage: `${SITE_URL}/conseils/${article.slug}/`,
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Conseils', item: `${SITE_URL}/conseils/` },
+            { '@type': 'ListItem', position: 3, name: article.title, item: `${SITE_URL}/conseils/${article.slug}/` },
+          ],
+        },
+        ...(article.faq.length > 0 ? [{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: article.faq.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a.join(' ') },
+          })),
+        }] : []),
+      ]} />
 
       <div className="max-w-4xl mx-auto px-6 pt-10 md:pt-14">
         <nav className="font-['DM_Sans'] text-[12px] text-[#6B5E59] mb-12" aria-label="Fil d’Ariane">

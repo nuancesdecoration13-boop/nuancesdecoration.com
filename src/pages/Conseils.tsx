@@ -22,7 +22,14 @@ export default function Conseils() {
 
   return (
     <main className="bg-white">
-      <Seo title="Conseils & inspirations — Nuances Décoration" description="Les conseils de l'équipe Nuances Décoration pour choisir vos tissus, prendre vos mesures et préparer votre projet sur mesure." path="/conseils" noIndex={!SHOW_BLOG} />
+      <Seo title="Les conseils de l'équipe | Nuances Décoration" description="Les conseils de l'atelier pour choisir vos rideaux, stores et supports en toute confiance." path="/conseils" noIndex={!SHOW_BLOG} jsonLd={{
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://nuancesdecoration.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Conseils', item: 'https://nuancesdecoration.com/conseils/' },
+        ],
+      }} />
 
       <section className="bg-[#F8F4F0] px-6 pt-14 pb-10 md:pt-20 md:pb-12 text-center">
         <h1 className="font-['FreeSerif'] font-bold text-[40px] md:text-[56px] text-[#3D2314] leading-[1.05]">Les conseils de l’équipe</h1>

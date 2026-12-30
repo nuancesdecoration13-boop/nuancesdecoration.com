@@ -9,6 +9,34 @@ export default function Showroom() {
         title="Notre showroom — Nuances Décoration, Marseille"
         description="Découvrez notre showroom de 100 m² à Marseille : plus de 500 références de tissus, réalisations finies et conseils personnalisés. 63 Av. de Montredon, 13008 Marseille."
         path="/showroom"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'LocalBusiness',
+          name: 'Nuances Décoration',
+          image: 'https://nuancesdecoration.com/pose-installation.jpg',
+          url: 'https://nuancesdecoration.com/showroom/',
+          telephone: ['+33759574098', '+33603657997'],
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: '63 Av. de Montredon',
+            postalCode: '13008',
+            addressLocality: 'Marseille',
+            addressCountry: 'FR',
+          },
+          openingHoursSpecification: [
+            {
+              '@type': 'OpeningHoursSpecification',
+              dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+              opens: '09:00',
+              closes: '18:00',
+            },
+            {
+              '@type': 'OpeningHoursSpecification',
+              dayOfWeek: 'Saturday',
+              description: 'Sur rendez-vous',
+            },
+          ],
+        }}
       />
       {/* Infos + carte */}
       <section className="bg-white">
