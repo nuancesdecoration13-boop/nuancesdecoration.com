@@ -215,7 +215,7 @@ export default function Article() {
           {relatedArticles.map((relatedArticle) => <ArticleCard key={relatedArticle.slug} article={relatedArticle} />)}
         </div>
         <div className="mt-14 flex justify-center">
-          <Link to="/conseils" className="inline-block w-full sm:w-auto sm:min-w-[320px] text-center font-['MaisonNeue'] font-bold text-[12px] tracking-[2.5px] uppercase text-[var(--linen)] bg-[var(--moka)] border-none py-4 px-12 cursor-pointer no-underline transition-colors hover:bg-[var(--charcoal)]">TOUS LES CONSEILS</Link>
+          <Link to="/conseils" className="inline-block w-full sm:w-auto sm:min-w-[320px] text-center font-['MaisonNeue'] font-bold text-[12px] tracking-[2.5px] uppercase text-[var(--linen)] bg-[var(--moka)] border-none py-4 px-12 cursor-pointer no-underline transition-colors hover:bg-[var(--charcoal)]">TOUS NOS CONSEILS</Link>
         </div>
       </section>
 
