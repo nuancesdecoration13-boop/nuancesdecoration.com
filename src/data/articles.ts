@@ -72,7 +72,7 @@ const BLOG_IMAGES: Record<string, { hero: string; card: string; heroWidth: numbe
   'tetes-de-rideaux': { hero: 'tetes-rideaux-anneaux-pinces.jpg', card: 'tetes-rideaux-anneaux-pinces-carte.jpg', heroWidth: 1600, heroHeight: 1600, cardWidth: 800, cardHeight: 800, heroPosition: 'center 62%', cardPosition: 'center 55%' },
   'types-de-stores': { hero: 'images/blog/types-de-stores-1600.webp', card: 'images/blog/types-de-stores-800.webp', heroWidth: 1067, heroHeight: 1600, cardWidth: 800, cardHeight: 1200 },
   'doublure-rideau': { hero: 'images/blog/doublure-rideau-1600.webp', card: 'images/blog/doublure-rideau-800.webp', heroWidth: 875, heroHeight: 1313, cardWidth: 800, cardHeight: 1200 },
-  'tringle-ou-rail-rideaux': { hero: 'images/blog/tringle-ou-rail-rideaux-1600.webp', card: 'images/blog/tringle-ou-rail-rideaux-800.webp', heroWidth: 1080, heroHeight: 1350, cardWidth: 800, cardHeight: 1000 },
+  'tringle-ou-rail-rideaux': { hero: 'tringle-ou-rail-rideaux.jpg', card: 'tringle-ou-rail-rideaux-carte.jpg', heroWidth: 1080, heroHeight: 1350, cardWidth: 800, cardHeight: 1000, heroPosition: 'center top', cardPosition: 'center top' },
   'longueur-rideaux-tombe': { hero: 'longueur-rideaux-mesure.jpg', card: 'longueur-rideaux-mesure-carte.jpg', heroWidth: 1600, heroHeight: 2400, cardWidth: 800, cardHeight: 1200 },
 };
 
