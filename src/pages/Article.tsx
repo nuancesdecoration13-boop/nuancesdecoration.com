@@ -153,7 +153,7 @@ export default function Article() {
         }] : []),
       ]} />
 
-      <div className="max-w-4xl mx-auto px-6 pt-10 md:pt-14">
+      <div className="max-w-4xl mx-auto px-6 pt-2">
         <nav className="font-['MaisonNeue'] font-bold text-[11px] uppercase tracking-[2.5px] text-[#A0716B] mb-12" aria-label="Fil d’Ariane">
           <Link to="/" className="no-underline text-inherit hover:text-[#A0716B] transition-colors">Accueil</Link>
           <span className="mx-2" aria-hidden="true">›</span>
@@ -163,7 +163,7 @@ export default function Article() {
         </nav>
       </div>
 
-      <header className="bg-[#F8F4F0] px-6 pb-40 md:pb-52">
+      <header className="bg-[#F8F4F0] px-6 pt-8 md:pt-12 pb-40 md:pb-52">
         <div className="max-w-4xl mx-auto text-center">
           <span className="block font-['MaisonNeue'] font-bold text-[11px] uppercase tracking-[2.5px] text-[#A0716B] mb-5">{article.category}</span>
           <h1 className="font-['FreeSerif'] font-black text-[34px] md:text-[44px] text-[var(--moka)] leading-[1.1] mb-6">{article.title}</h1>
