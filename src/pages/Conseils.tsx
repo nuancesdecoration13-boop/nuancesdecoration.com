@@ -19,7 +19,7 @@ export default function Conseils() {
 
   return (
     <main className="bg-white">
-      <Seo title="Les conseils de l'équipe | Nuances Décoration" description="Les conseils de l'atelier pour choisir vos rideaux, stores et supports en toute confiance." path="/conseils" noIndex={!SHOW_BLOG} jsonLd={{
+      <Seo title="Les conseils de l'équipe | Nuances Décoration" description="Les conseils de l'atelier pour choisir vos rideaux, stores et supports en toute confiance." path="/conseils/" noIndex={!SHOW_BLOG} jsonLd={{
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [

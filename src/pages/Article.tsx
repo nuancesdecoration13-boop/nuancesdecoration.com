@@ -69,7 +69,7 @@ export default function Article() {
     [article],
   );
 
-  if (!article) return <main className="min-h-[50vh] bg-[#F8F4F0] px-6 py-20 text-center"><h1 className="font-['FreeSerif'] font-black text-[44px] text-[var(--moka)] leading-[1.05]">Article introuvable</h1><Link to="/conseils" className="inline-block mt-6 font-['MaisonNeue'] font-bold text-[12px] uppercase tracking-[2.5px] text-[var(--moka)] border-b border-[#A0716B] pb-1 no-underline">TOUS LES CONSEILS</Link></main>;
+  if (!article) return <main className="min-h-[50vh] bg-[#F8F4F0] px-6 py-20 text-center"><h1 className="font-['FreeSerif'] font-black text-[44px] text-[var(--moka)] leading-[1.05]">Article introuvable</h1><Link to="/conseils/" className="inline-block mt-6 font-['MaisonNeue'] font-bold text-[12px] uppercase tracking-[2.5px] text-[var(--moka)] border-b border-[#A0716B] pb-1 no-underline">TOUS LES CONSEILS</Link></main>;
 
   const headings = article.blocks.filter((block): block is Extract<ArticleBodyBlock, { type: 'h2' }> => block.type === 'h2');
   const hasFaq = article.faq.length > 0 && article.blocks.some((block) => block.type === 'faq');
@@ -116,7 +116,7 @@ export default function Article() {
 
   return (
     <main className="bg-white">
-      <Seo title={`${article.seoTitle} — Nuances Décoration`} description={article.metaDescription} path={`/conseils/${article.slug}`} noIndex={!SHOW_BLOG} image={article.heroImage} jsonLd={[
+      <Seo title={`${article.seoTitle} — Nuances Décoration`} description={article.metaDescription} path={`/conseils/${article.slug}/`} noIndex={!SHOW_BLOG} image={article.heroImage} jsonLd={[
         {
           '@context': 'https://schema.org',
           '@type': 'Article',
@@ -157,7 +157,7 @@ export default function Article() {
         <nav className="font-['MaisonNeue'] font-bold text-[11px] uppercase tracking-[2.5px] text-[#A0716B] mb-12" aria-label="Fil d’Ariane">
           <Link to="/" className="no-underline text-inherit hover:text-[#A0716B] transition-colors">Accueil</Link>
           <span className="mx-2" aria-hidden="true">›</span>
-          <Link to="/conseils" className="no-underline text-inherit hover:text-[#A0716B] transition-colors">Conseils</Link>
+          <Link to="/conseils/" className="no-underline text-inherit hover:text-[#A0716B] transition-colors">Conseils</Link>
           <span className="mx-2" aria-hidden="true">›</span>
           <span>{article.category}</span>
         </nav>
@@ -215,7 +215,7 @@ export default function Article() {
           {relatedArticles.map((relatedArticle) => <ArticleCard key={relatedArticle.slug} article={relatedArticle} />)}
         </div>
         <div className="mt-14 flex justify-center">
-          <Link to="/conseils" className="inline-block w-full sm:w-auto sm:min-w-[320px] text-center font-['MaisonNeue'] font-bold text-[12px] tracking-[2.5px] uppercase text-[var(--linen)] bg-[var(--moka)] border-none py-4 px-12 cursor-pointer no-underline transition-colors hover:bg-[var(--charcoal)]">TOUS NOS CONSEILS</Link>
+          <Link to="/conseils/" className="inline-block w-full sm:w-auto sm:min-w-[320px] text-center font-['MaisonNeue'] font-bold text-[12px] tracking-[2.5px] uppercase text-[var(--linen)] bg-[var(--moka)] border-none py-4 px-12 cursor-pointer no-underline transition-colors hover:bg-[var(--charcoal)]">TOUS NOS CONSEILS</Link>
         </div>
       </section>
 

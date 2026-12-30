@@ -6,7 +6,7 @@ import { type Article } from '../data/articles';
 export function ArticleCard({ article }: { article: Article }) {
   return (
     <article className="group">
-      <Link to={`/conseils/${article.slug}`} className="block no-underline">
+      <Link to={`/conseils/${article.slug}/`} className="block no-underline">
         <div className="relative block overflow-hidden aspect-[3/2] mb-4 -mx-6 md:mx-0">
           <img
             src={article.heroCard}
