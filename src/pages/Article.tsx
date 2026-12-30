@@ -23,10 +23,28 @@ function renderInline(text: string): ReactNode {
   });
 }
 
+function autoLink(text: string): ReactNode {
+  const parts = text.split(/\b(rideaux sur mesure|voilages sur mesure|stores sur mesure)\b/g);
+  return parts.map((part, index) => {
+    if (part === 'rideaux sur mesure') return <Link key={index} to="/realisations/rideaux/" className="text-[#A0716B] underline underline-offset-[3px] hover:text-[#3D2314] transition-colors">{part}</Link>;
+    if (part === 'voilages sur mesure') return <Link key={index} to="/realisations/voilages/" className="text-[#A0716B] underline underline-offset-[3px] hover:text-[#3D2314] transition-colors">{part}</Link>;
+    if (part === 'stores sur mesure') return <Link key={index} to="/realisations/stores/" className="text-[#A0716B] underline underline-offset-[3px] hover:text-[#3D2314] transition-colors">{part}</Link>;
+    return <Fragment key={index}>{part}</Fragment>;
+  });
+}
+
+function autoLinkMarkdown(text: string): ReactNode {
+  const segments = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return segments.map((segment, index) => {
+    if (/^\[[^\]]+\]\([^)]+\)$/.test(segment)) return <Fragment key={index}>{renderInline(segment)}</Fragment>;
+    return <Fragment key={index}>{autoLink(segment)}</Fragment>;
+  });
+}
+
 function BodyBlock({ block }: { block: ArticleBodyBlock }) {
   if (block.type === 'h2') return <h2 id={block.id} className="font-['FreeSerif'] font-bold text-[30px] text-[#3D2314] leading-[1.15] mt-12 mb-5 scroll-mt-40">{renderInline(block.text)}</h2>;
   if (block.type === 'h3') return <h3 className="font-['FreeSerif'] font-bold text-[22px] text-[#3D2314] leading-[1.2] mt-8 mb-4">{renderInline(block.text)}</h3>;
-  if (block.type === 'p') return <p className="font-['DM_Sans'] text-[16px] text-[#6B5E59] leading-[1.9] mb-6">{renderInline(block.text)}</p>;
+  if (block.type === 'p') return <p className="font-['DM_Sans'] text-[16px] text-[#6B5E59] leading-[1.9] mb-6">{autoLinkMarkdown(block.text)}</p>;
   return null;
 }
 
@@ -36,8 +54,7 @@ function FaqSection({ items }: { items: FaqItem[] }) {
       {items.map((item) => (
         <div key={item.q} className="mb-8 pb-8 border-b border-[#EAD9D5] last:border-b-0 last:pb-0 last:mb-0">
           <h3 className="font-['FreeSerif'] font-bold text-[22px] text-[#3D2314] leading-[1.2] mb-4">{item.q}</h3>
-          {item.a.map((paragraph, index) => <p key={index} className="font-['DM_Sans'] text-[16px] text-[#6B5E59] leading-[1.9] mb-4">{renderInline(paragraph)}</p>)}
-        </div>
+          {item.a.map((paragraph, index) => <p key={index} className="font-['DM_Sans'] text-[16px] text-[#6B5E59] leading-[1.9] mb-4">{autoLinkMarkdown(paragraph)}</p>)}        </div>
       ))}
     </div>
   );
@@ -155,10 +172,10 @@ export default function Article() {
           </aside>
 
           <article>
-            {article.intro.map((paragraph, index) => <p key={`intro-${index}`} className="font-['DM_Sans'] text-[16px] text-[#6B5E59] leading-[1.9] mb-6">{renderInline(paragraph)}</p>)}
+            {article.intro.map((paragraph, index) => <p key={`intro-${index}`} className="font-['DM_Sans'] text-[16px] text-[#6B5E59] leading-[1.9] mb-6">{autoLinkMarkdown(paragraph)}</p>)}
             {body}
             <div className="border-t-2 border-[#3D2314] mt-12 pt-8">
-              {article.conclusion.map((paragraph, index) => <p key={`conclusion-${index}`} className="font-['DM_Sans'] text-[16px] text-[#6B5E59] leading-[1.9] mb-6">{renderInline(paragraph)}</p>)}
+              {article.conclusion.map((paragraph, index) => <p key={`conclusion-${index}`} className="font-['DM_Sans'] text-[16px] text-[#6B5E59] leading-[1.9] mb-6">{autoLinkMarkdown(paragraph)}</p>)}
             </div>
           </article>
         </div>
