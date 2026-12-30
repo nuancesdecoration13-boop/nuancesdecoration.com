@@ -1,4 +1,4 @@
-import { Fragment, useMemo, type ReactNode } from 'react';
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Seo from '../components/Seo';
 import { ArticleCard, ProjectBlock, RideauxPromoBlock } from '../components/BlogSections';
@@ -42,19 +42,19 @@ function autoLinkMarkdown(text: string): ReactNode {
 }
 
 function BodyBlock({ block }: { block: ArticleBodyBlock }) {
-  if (block.type === 'h2') return <h2 id={block.id} className="font-['FreeSerif'] font-black text-[30px] text-[var(--moka)] leading-[1.2] mt-12 mb-5 scroll-mt-40">{renderInline(block.text)}</h2>;
-  if (block.type === 'h3') return <h3 className="font-['FreeSerif'] font-black text-[22px] text-[var(--moka)] leading-[1.25] mt-8 mb-4">{renderInline(block.text)}</h3>;
-  if (block.type === 'p') return <p className="font-['MaisonNeue'] font-light text-[16px] text-[var(--moka)] leading-[1.9] mb-6">{autoLinkMarkdown(block.text)}</p>;
+  if (block.type === 'h2') return <h2 id={block.id} className="font-['FreeSerif'] font-black text-[26px] text-[var(--moka)] leading-[1.2] mt-16 mb-5 first:mt-0 scroll-mt-40">{renderInline(block.text)}</h2>;
+  if (block.type === 'h3') return <h3 className="font-['FreeSerif'] font-black text-[19px] text-[var(--moka)] leading-[1.3] mt-10 mb-3 first:mt-0">{renderInline(block.text)}</h3>;
+  if (block.type === 'p') return <p className="font-['MaisonNeue'] font-light text-[15px] text-[var(--moka)] leading-[1.9] mb-6">{autoLinkMarkdown(block.text)}</p>;
   return null;
 }
 
 function FaqSection({ items }: { items: FaqItem[] }) {
   return (
-    <div id="faq" className="scroll-mt-40">
+    <div id="faq" className="mt-20 scroll-mt-40">
       {items.map((item) => (
         <div key={item.q} className="mb-8 pb-8 border-b border-[#EAD9D5] last:border-b-0 last:pb-0 last:mb-0">
-          <h3 className="font-['FreeSerif'] font-black text-[22px] text-[var(--moka)] leading-[1.25] mb-4">{item.q}</h3>
-          {item.a.map((paragraph, index) => <p key={index} className="font-['MaisonNeue'] font-light text-[16px] text-[var(--moka)] leading-[1.9] mb-4">{autoLinkMarkdown(paragraph)}</p>)}        </div>
+          <h3 className="font-['FreeSerif'] font-black text-[19px] text-[var(--moka)] leading-[1.3] mb-4">{item.q}</h3>
+          {item.a.map((paragraph, index) => <p key={index} className="font-['MaisonNeue'] font-light text-[15px] text-[var(--moka)] leading-[1.9] mb-4">{autoLinkMarkdown(paragraph)}</p>)}        </div>
       ))}
     </div>
   );
@@ -74,6 +74,29 @@ export default function Article() {
   const headings = article.blocks.filter((block): block is Extract<ArticleBodyBlock, { type: 'h2' }> => block.type === 'h2');
   const hasFaq = article.faq.length > 0 && article.blocks.some((block) => block.type === 'faq');
   const isStores = article.slug === 'types-de-stores';
+  const tocIds = useMemo(() => {
+    if (!article) return [];
+    const ids = article.blocks.filter((block): block is Extract<ArticleBodyBlock, { type: 'h2' }> => block.type === 'h2').map((heading) => heading.id);
+    return article.faq.length > 0 && article.blocks.some((block) => block.type === 'faq') ? [...ids, 'faq'] : ids;
+  }, [article]);
+  const [activeId, setActiveId] = useState('');
+
+  useEffect(() => {
+    if (tocIds.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        }
+      },
+      { rootMargin: '-30% 0px -60% 0px' },
+    );
+    tocIds.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
+    });
+    return () => observer.disconnect();
+  }, [tocIds]);
 
   const body = (() => {
     const rendered: ReactNode[] = [];
@@ -143,7 +166,7 @@ export default function Article() {
       <header className="bg-[#F8F4F0] px-6 pb-40 md:pb-52">
         <div className="max-w-4xl mx-auto text-center">
           <span className="block font-['MaisonNeue'] font-bold text-[11px] uppercase tracking-[2.5px] text-[#A0716B] mb-5">{article.category}</span>
-          <h1 className="font-['FreeSerif'] font-black text-[44px] md:text-[60px] text-[var(--moka)] leading-[1.05] mb-6">{article.title}</h1>
+          <h1 className="font-['FreeSerif'] font-black text-[34px] md:text-[44px] text-[var(--moka)] leading-[1.1] mb-6">{article.title}</h1>
           <div className="w-16 h-[3px] bg-[#A0716B] mx-auto mb-8" aria-hidden="true" />
           <p className="font-['MaisonNeue'] font-light text-[14px] text-[var(--warm)] leading-[1.9] max-w-2xl mx-auto mb-6">{article.lead}</p>
           <p className="font-['MaisonNeue'] font-light text-[13px] text-[var(--warm)]">Par {article.authorName}</p>
@@ -158,24 +181,24 @@ export default function Article() {
       </figure>
 
       <div className="max-w-6xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,720px)] gap-10 lg:gap-14 justify-center max-w-[1000px] mx-auto">
-          <aside className="hidden lg:block">
-            <nav aria-label="Sommaire de l’article" className="sticky top-40 border-l-2 border-[#A0716B] pl-5">
-              <p className="font-['MaisonNeue'] font-light text-[13px] text-[var(--warm)] mb-5">SOMMAIRE</p>
+        <div className="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,720px)] gap-10 lg:gap-14 justify-center items-start max-w-[1000px] mx-auto">
+          <aside className="lg:self-start">
+            <nav aria-label="Sommaire de l’article" className="lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto self-start border-l-2 border-[#A0716B] pl-5 mb-10 lg:mb-0">
+              <p className="font-['MaisonNeue'] font-bold text-[12px] uppercase tracking-[2.5px] text-[#A0716B] mb-4">SOMMAIRE</p>
               <div className="space-y-3">
                 {headings.map((heading) => (
-                  <a key={heading.id} href={`#${heading.id}`} className="block font-['MaisonNeue'] font-light text-[13px] leading-[1.4] text-[var(--warm)] no-underline hover:text-[#A0716B] transition-colors">{heading.text}</a>
+                  <a key={heading.id} href={`#${heading.id}`} className={`block font-['MaisonNeue'] text-[14px] leading-[1.4] no-underline transition-colors ${activeId === heading.id ? 'text-[var(--moka)] font-normal' : 'text-[var(--warm)] font-light hover:text-[#A0716B]'}`}>{heading.text}</a>
                 ))}
-                {hasFaq && <a href="#faq" className="block font-['MaisonNeue'] font-light text-[13px] leading-[1.4] text-[var(--warm)] no-underline hover:text-[#A0716B] transition-colors">Questions fréquentes</a>}
+                {hasFaq && <a href="#faq" className={`block font-['MaisonNeue'] text-[14px] leading-[1.4] no-underline transition-colors ${activeId === 'faq' ? 'text-[var(--moka)] font-normal' : 'text-[var(--warm)] font-light hover:text-[#A0716B]'}`}>Questions fréquentes</a>}
               </div>
             </nav>
           </aside>
 
           <article>
-            {article.intro.map((paragraph, index) => <p key={`intro-${index}`} className="font-['MaisonNeue'] font-light text-[16px] text-[var(--moka)] leading-[1.9] mb-6">{autoLinkMarkdown(paragraph)}</p>)}
+            {article.intro.map((paragraph, index) => <p key={`intro-${index}`} className="font-['MaisonNeue'] font-light text-[15px] text-[var(--moka)] leading-[1.9] mb-6">{autoLinkMarkdown(paragraph)}</p>)}
             {body}
-            <div className="border-t-2 border-[#3D2314] mt-12 pt-8">
-              {article.conclusion.map((paragraph, index) => <p key={`conclusion-${index}`} className="font-['MaisonNeue'] font-light text-[16px] text-[var(--moka)] leading-[1.9] mb-6">{autoLinkMarkdown(paragraph)}</p>)}
+            <div className="border-t-2 border-[#3D2314] mt-20 pt-8">
+              {article.conclusion.map((paragraph, index) => <p key={`conclusion-${index}`} className="font-['MaisonNeue'] font-light text-[15px] text-[var(--moka)] leading-[1.9] mb-6">{autoLinkMarkdown(paragraph)}</p>)}
             </div>
           </article>
         </div>
@@ -186,14 +209,16 @@ export default function Article() {
       </div>
 
       <section className="max-w-6xl mx-auto px-6 md:px-12 py-14 md:py-16">
-        <h2 className="font-['FreeSerif'] font-black text-[34px] md:text-[40px] text-[var(--moka)] leading-[1.1] mb-4">À lire aussi</h2>
+        <h2 className="font-['FreeSerif'] font-black text-[30px] md:text-[34px] text-[var(--moka)] leading-[1.1] mb-4">À lire aussi</h2>
         <div className="w-12 h-[1px] bg-[var(--primary)] mb-8" aria-hidden="true" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {relatedArticles.map((relatedArticle) => <ArticleCard key={relatedArticle.slug} article={relatedArticle} />)}
         </div>
-        <div className="mt-8">
-          <Link to="/conseils" className="inline-block font-['MaisonNeue'] font-bold text-[12px] uppercase tracking-[2.5px] text-[var(--moka)] border-b border-[#A0716B] pb-1 no-underline hover:text-[#A0716B] transition-colors">TOUS LES CONSEILS</Link>
-        </div>
+      </section>
+
+      <section className="bg-[var(--moka)] py-14 px-6 text-center">
+        <h2 className="font-['FreeSerif'] font-black text-[26px] text-[var(--linen)] leading-[1.2] mb-8">Tous nos conseils pour vos rideaux et vos stores</h2>
+        <Link to="/conseils" className="inline-block font-['MaisonNeue'] font-bold text-[12px] tracking-[2.5px] uppercase text-[var(--linen)] border border-[var(--linen)] py-3 px-6 no-underline transition-colors hover:bg-[var(--linen)] hover:text-[var(--moka)]">TOUS LES CONSEILS</Link>
       </section>
 
       <ProjectBlock />

@@ -39,10 +39,10 @@ export default function Conseils() {
             <button
               key={category}
               onClick={() => setActiveCategory(category)}
-              className={`bg-transparent border-0 p-0 pb-2 cursor-pointer font-['MaisonNeue'] font-bold text-[12px] tracking-[2.5px] uppercase transition-colors ${
+              className={`bg-transparent border-0 p-0 cursor-pointer font-['MaisonNeue'] font-light text-[12px] tracking-[2.5px] uppercase transition-colors ${
                 activeCategory === category
-                  ? 'text-[var(--moka)] border-b-2 border-[var(--moka)]'
-                  : 'text-[var(--warm)] border-b-2 border-transparent hover:text-[var(--moka)]'
+                  ? 'text-[var(--moka)] underline underline-offset-[6px] decoration-1'
+                  : 'text-[var(--warm)] hover:text-[var(--moka)]'
               }`}
             >
               {CATEGORY_LABELS[category] ?? category}
@@ -67,7 +67,7 @@ export default function Conseils() {
               </Link>
               <div className="p-8 md:p-12 text-center md:text-left">
                 <span className="block font-['MaisonNeue'] font-bold text-[11px] uppercase tracking-[2.5px] text-[#A0716B] mb-4">{featuredArticle.category}</span>
-                <h2 className="font-['FreeSerif'] font-black text-[26px] text-[var(--moka)] leading-[1.25] mb-5">
+                <h2 className="font-['FreeSerif'] font-black text-[30px] text-[var(--moka)] leading-[1.25] mb-5">
                   <Link to={`/conseils/${featuredArticle.slug}`} className="no-underline text-inherit hover:text-[#A0716B] transition-colors">{featuredArticle.title}</Link>
                 </h2>
                 <p className="font-['MaisonNeue'] font-light text-[14px] text-[var(--warm)] leading-[1.9] mb-6">{featuredArticle.lead}</p>

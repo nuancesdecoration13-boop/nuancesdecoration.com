@@ -19,7 +19,7 @@ export function ArticleCard({ article }: { article: Article }) {
           />
         </div>
         <span className="block font-['MaisonNeue'] font-bold text-[11px] uppercase tracking-[2.5px] text-[#A0716B] mb-2">{article.category}</span>
-        <h3 className="font-['FreeSerif'] font-black text-[26px] text-[var(--moka)] leading-[1.25] mb-3 group-hover:text-[#A0716B] transition-colors">{article.title}</h3>
+        <h3 className="font-['FreeSerif'] font-black text-[22px] text-[var(--moka)] leading-[1.25] mb-3 group-hover:text-[#A0716B] transition-colors">{article.title}</h3>
         <p className="font-['MaisonNeue'] font-light text-[14px] text-[var(--warm)] leading-[1.9] mb-3">{article.metaDescription}</p>
         <span className="inline-block font-['MaisonNeue'] font-bold text-[12px] uppercase tracking-[2.5px] text-[var(--moka)] border-b border-[#A0716B] pb-1">LIRE L'ARTICLE</span>
       </Link>
@@ -38,7 +38,7 @@ export function RideauxPromoBlock({ variant = 'rideaux' }: { variant?: 'rideaux'
           <img src={image} alt={isStores ? 'Stores sur mesure' : 'Rideaux sur mesure'} width={800} height={533} loading="lazy" className="w-full h-full object-cover" />
         </div>
         <div className="text-center md:text-left">
-          <h2 className="font-['FreeSerif'] font-black text-[34px] md:text-[40px] text-[var(--moka)] leading-[1.1] mb-3">{isStores ? 'Vos stores sur mesure' : 'Vos rideaux sur mesure'}</h2>
+          <h2 className="font-['FreeSerif'] font-black text-[30px] md:text-[34px] text-[var(--moka)] leading-[1.1] mb-3">{isStores ? 'Vos stores sur mesure' : 'Vos rideaux sur mesure'}</h2>
           <p className="font-['MaisonNeue'] font-light text-[14px] text-[var(--warm)] leading-[1.9] mb-6 max-w-md mx-auto md:mx-0">
             {isStores
               ? 'Store bateau, enrouleur, vénitien ou paroi japonaise : nous confectionnons et posons vos stores sur mesure, à Marseille.'
