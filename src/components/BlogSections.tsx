@@ -7,7 +7,7 @@ export function ArticleCard({ article }: { article: Article }) {
   return (
     <article className="group">
       <Link to={`/conseils/${article.slug}`} className="block no-underline">
-        <div className="relative block overflow-hidden aspect-[3/2] mb-4">
+        <div className="relative block overflow-hidden aspect-[3/2] mb-4 -mx-6 md:mx-0">
           <img
             src={article.heroCard}
             alt={article.heroImageAlt}
@@ -99,12 +99,12 @@ export function ReassuranceStrip() {
       >
         {items.map(({ label, text, icon: Icon }) => (
           <div key={label} className="min-w-full snap-start flex flex-col items-center text-center md:min-w-0 md:flex-row md:items-start md:text-left md:gap-3">
-            <Icon size={32} strokeWidth={1.3} className="text-[var(--primary)] shrink-0 mb-7 md:mb-0 md:mt-0.5 md:w-[17px] md:h-[17px]" />
-            <div><p className="font-['MaisonNeue'] font-bold text-[13px] md:text-[10px] tracking-[2px] text-[var(--moka)] mb-4 md:mb-2">{label}</p><p className="font-['MaisonNeue'] font-light text-[16px] md:text-[12px] text-[var(--charcoal)] leading-[1.5] max-w-[340px] md:max-w-none">{text}</p></div>
+            <Icon size={26} strokeWidth={1.3} className="text-[var(--primary)] shrink-0 mb-7 md:mb-0 md:mt-0.5 md:w-[17px] md:h-[17px]" />
+            <div><p className="font-['MaisonNeue'] font-bold text-[12px] md:text-[10px] tracking-[2px] text-[var(--moka)] mb-4 md:mb-2">{label}</p><p className="font-['MaisonNeue'] font-light text-[14px] md:text-[12px] text-[var(--charcoal)] leading-[1.7] md:leading-[1.5] max-w-[340px] md:max-w-none">{text}</p></div>
           </div>
         ))}
       </div>
-      <div className="flex justify-center gap-2 mt-8 md:hidden" aria-label="Position dans les garanties">
+      <div className="flex justify-center gap-2 md:gap-2 mt-8 md:hidden" aria-label="Position dans les garanties">
         {items.map(({ label }, index) => (
           <button
             key={label}
@@ -112,7 +112,7 @@ export function ReassuranceStrip() {
             aria-label={`Afficher ${label.toLowerCase()}`}
             aria-current={activeIndex === index}
             onClick={() => scrollToItem(index)}
-            className={`w-4 h-4 rounded-full border-0 p-0 ${activeIndex === index ? 'bg-[#3E2416]' : 'bg-[#A0716B]/30'}`}
+            className={`w-2 h-2 rounded-full border-0 p-0 ${activeIndex === index ? 'bg-[#3E2416]' : 'bg-[#A0716B]/30'}`}
           />
         ))}
       </div>

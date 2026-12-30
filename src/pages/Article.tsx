@@ -173,7 +173,7 @@ export default function Article() {
         </div>
       </header>
 
-      <figure className="max-w-6xl mx-auto px-6 md:px-12 -mt-28 md:-mt-36 mb-14">
+      <figure className="max-w-6xl mx-auto px-0 md:px-12 -mt-28 md:-mt-36 mb-14">
         <div className="relative aspect-[16/7] overflow-hidden">
           <img src={article.heroImage} alt={article.heroImageAlt} width={article.heroWidth} height={article.heroHeight} style={{ objectPosition: article.heroPosition }} className="absolute inset-0 w-full h-full object-cover" />
         </div>

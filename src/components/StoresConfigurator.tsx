@@ -684,7 +684,7 @@ export default function StoresConfigurator() {
         <button type="button" aria-haspopup="dialog" onClick={() => setOpen(true)} className={BTN_DARK}>
           Prendre rendez-vous
         </button>
-        <div className="grid grid-cols-3 mt-4 text-center font-['MaisonNeue'] font-light text-[11px] md:text-[13px] leading-[1.4] text-[var(--moka)]">
+        <div className="hidden md:grid grid-cols-3 mt-4 text-center font-['MaisonNeue'] font-light text-[11px] md:text-[13px] leading-[1.4] text-[var(--moka)]">
           <span className="px-1.5 py-0.5">Conseils à domicile</span>
           <span className="px-1.5 py-0.5 border-x border-[#D9CFC4]">Prise de mesures</span>
           <span className="px-1.5 py-0.5">Confection et pose</span>
@@ -694,7 +694,7 @@ export default function StoresConfigurator() {
   );
 
   return (
-    <section className="bg-[var(--linen)] px-0 pt-2 pb-8 md:px-12 md:pt-14 md:pb-16">
+    <section className="bg-[var(--linen)] px-0 pt-2 pb-6 md:px-12 md:pt-14 md:pb-16">
       <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 items-stretch">
         <img
           src={`${import.meta.env.BASE_URL}config-store-bateau.jpg`}

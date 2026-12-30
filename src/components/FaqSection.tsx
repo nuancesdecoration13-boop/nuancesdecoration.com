@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ChevronDown } from 'lucide-react';
 import { faqContactLabel, faqContactUrl, faqSectionLabel, getFaqPage } from '../data/faqs';
 
 function useMediaQuery(query: string): boolean {
@@ -20,6 +21,10 @@ export default function FaqSection({ pageKey }: { pageKey: string }) {
   const page = getFaqPage(pageKey);
   const isDesktop = useMediaQuery('(min-width: 900px)');
   const [selected, setSelected] = useState(0);
+  // Sur mobile aucune réponse n'est ouverte au premier affichage (les réponses
+  // restent dans le DOM, fermées via l'attribut hidden) ; sur desktop la
+  // première question reste sélectionnée.
+  const [mobileOpened, setMobileOpened] = useState<number | null>(null);
 
   if (!page) return null;
 
@@ -43,7 +48,7 @@ export default function FaqSection({ pageKey }: { pageKey: string }) {
         id={answerId(index)}
         role="region"
         aria-labelledby={questionId(index)}
-        hidden={index !== selected}
+        hidden={isDesktop ? index !== selected : mobileOpened !== index}
       >
         {answerParagraphs(item, !isDesktop)}
       </div>
@@ -71,9 +76,15 @@ export default function FaqSection({ pageKey }: { pageKey: string }) {
                     <button
                       type="button"
                       id={questionId(index)}
-                      aria-expanded={isSelected}
+                      aria-expanded={isDesktop ? isSelected : mobileOpened === index}
                       aria-controls={answerId(index)}
-                      onClick={() => setSelected(index)}
+                      onClick={() => {
+                        if (isDesktop) {
+                          setSelected(index);
+                        } else {
+                          setMobileOpened((current) => (current === index ? null : index));
+                        }
+                      }}
                       className={`w-full text-left py-4 pr-3 cursor-pointer border-0 bg-transparent transition-colors focus-visible:outline-2 focus-visible:outline-[#A0716B] ${
                         isSelected
                           ? 'pl-3.5 text-[var(--moka)]'
@@ -81,9 +92,10 @@ export default function FaqSection({ pageKey }: { pageKey: string }) {
                       }`}
                       style={isSelected && isDesktop ? { boxShadow: 'inset 2px 0 0 #A0716B' } : undefined}
                     >
-                      <span className={`flex items-center ${isSelected ? 'font-normal' : 'font-light'}`}>
-                        <span className={`${QUESTION_LINK_CLASSES} flex-1`}>{item.q}</span>
+                      <span className={`flex items-center ${isSelected && isDesktop ? 'font-normal' : 'font-light'}`}>
+                        <span className={`${QUESTION_LINK_CLASSES} flex-1 pr-3`}>{item.q}</span>
                         {isDesktop && isSelected && <span className="text-[14px] text-[#A0716B]" aria-hidden="true">→</span>}
+                        {!isDesktop && <ChevronDown size={16} strokeWidth={2.2} aria-hidden="true" className={`shrink-0 text-[#A0716B] transition-transform duration-200 ${mobileOpened === index ? 'rotate-180' : ''}`} />}
                       </span>
                     </button>
                   </h3>
@@ -92,7 +104,7 @@ export default function FaqSection({ pageKey }: { pageKey: string }) {
                       id={answerId(index)}
                       role="region"
                       aria-labelledby={questionId(index)}
-                      hidden={!isSelected}
+                      hidden={!isDesktop || mobileOpened !== index}
                       className="bg-white p-5 mt-0 mb-4"
                     >
                       {answerParagraphs(item, true)}
