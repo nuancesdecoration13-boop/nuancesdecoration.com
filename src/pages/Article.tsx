@@ -42,9 +42,9 @@ function autoLinkMarkdown(text: string): ReactNode {
 }
 
 function BodyBlock({ block }: { block: ArticleBodyBlock }) {
-  if (block.type === 'h2') return <h2 id={block.id} className="font-['FreeSerif'] font-bold text-[30px] text-[#3D2314] leading-[1.15] mt-12 mb-5 scroll-mt-40">{renderInline(block.text)}</h2>;
-  if (block.type === 'h3') return <h3 className="font-['FreeSerif'] font-bold text-[22px] text-[#3D2314] leading-[1.2] mt-8 mb-4">{renderInline(block.text)}</h3>;
-  if (block.type === 'p') return <p className="font-['DM_Sans'] text-[16px] text-[#6B5E59] leading-[1.9] mb-6">{autoLinkMarkdown(block.text)}</p>;
+  if (block.type === 'h2') return <h2 id={block.id} className="font-['FreeSerif'] font-black text-[30px] text-[var(--moka)] leading-[1.2] mt-12 mb-5 scroll-mt-40">{renderInline(block.text)}</h2>;
+  if (block.type === 'h3') return <h3 className="font-['FreeSerif'] font-black text-[22px] text-[var(--moka)] leading-[1.25] mt-8 mb-4">{renderInline(block.text)}</h3>;
+  if (block.type === 'p') return <p className="font-['MaisonNeue'] font-light text-[16px] text-[var(--moka)] leading-[1.9] mb-6">{autoLinkMarkdown(block.text)}</p>;
   return null;
 }
 
@@ -53,8 +53,8 @@ function FaqSection({ items }: { items: FaqItem[] }) {
     <div id="faq" className="scroll-mt-40">
       {items.map((item) => (
         <div key={item.q} className="mb-8 pb-8 border-b border-[#EAD9D5] last:border-b-0 last:pb-0 last:mb-0">
-          <h3 className="font-['FreeSerif'] font-bold text-[22px] text-[#3D2314] leading-[1.2] mb-4">{item.q}</h3>
-          {item.a.map((paragraph, index) => <p key={index} className="font-['DM_Sans'] text-[16px] text-[#6B5E59] leading-[1.9] mb-4">{autoLinkMarkdown(paragraph)}</p>)}        </div>
+          <h3 className="font-['FreeSerif'] font-black text-[22px] text-[var(--moka)] leading-[1.25] mb-4">{item.q}</h3>
+          {item.a.map((paragraph, index) => <p key={index} className="font-['MaisonNeue'] font-light text-[16px] text-[var(--moka)] leading-[1.9] mb-4">{autoLinkMarkdown(paragraph)}</p>)}        </div>
       ))}
     </div>
   );
@@ -69,7 +69,7 @@ export default function Article() {
     [article],
   );
 
-  if (!article) return <main className="min-h-[50vh] bg-[#F8F4F0] px-6 py-20 text-center"><h1 className="font-['FreeSerif'] font-bold text-4xl text-[#3D2314]">Article introuvable</h1><Link to="/conseils" className="inline-block mt-6 font-['DM_Sans'] font-medium text-[11px] tracking-[0.2em] uppercase text-[#3D2314] border-b border-[#A0716B] pb-1 no-underline">TOUS LES CONSEILS</Link></main>;
+  if (!article) return <main className="min-h-[50vh] bg-[#F8F4F0] px-6 py-20 text-center"><h1 className="font-['FreeSerif'] font-black text-[44px] text-[var(--moka)] leading-[1.05]">Article introuvable</h1><Link to="/conseils" className="inline-block mt-6 font-['MaisonNeue'] font-bold text-[12px] uppercase tracking-[2.5px] text-[var(--moka)] border-b border-[#A0716B] pb-1 no-underline">TOUS LES CONSEILS</Link></main>;
 
   const headings = article.blocks.filter((block): block is Extract<ArticleBodyBlock, { type: 'h2' }> => block.type === 'h2');
   const hasFaq = article.faq.length > 0 && article.blocks.some((block) => block.type === 'faq');
@@ -131,22 +131,22 @@ export default function Article() {
       ]} />
 
       <div className="max-w-4xl mx-auto px-6 pt-10 md:pt-14">
-        <nav className="font-['DM_Sans'] text-[12px] text-[#6B5E59] mb-12" aria-label="Fil d’Ariane">
+        <nav className="font-['MaisonNeue'] font-bold text-[11px] uppercase tracking-[2.5px] text-[#A0716B] mb-12" aria-label="Fil d’Ariane">
           <Link to="/" className="no-underline text-inherit hover:text-[#A0716B] transition-colors">Accueil</Link>
           <span className="mx-2" aria-hidden="true">›</span>
           <Link to="/conseils" className="no-underline text-inherit hover:text-[#A0716B] transition-colors">Conseils</Link>
           <span className="mx-2" aria-hidden="true">›</span>
-          <span className="text-[#3D2314]">{article.category}</span>
+          <span>{article.category}</span>
         </nav>
       </div>
 
       <header className="bg-[#F8F4F0] px-6 pb-40 md:pb-52">
         <div className="max-w-4xl mx-auto text-center">
-          <span className="block font-['DM_Sans'] font-medium text-[11px] tracking-[0.2em] uppercase text-[#A0716B] mb-5">{article.category}</span>
-          <h1 className="font-['FreeSerif'] font-bold text-[36px] md:text-[52px] text-[#3D2314] leading-[1.05] mb-6">{article.title}</h1>
+          <span className="block font-['MaisonNeue'] font-bold text-[11px] uppercase tracking-[2.5px] text-[#A0716B] mb-5">{article.category}</span>
+          <h1 className="font-['FreeSerif'] font-black text-[44px] md:text-[60px] text-[var(--moka)] leading-[1.05] mb-6">{article.title}</h1>
           <div className="w-16 h-[3px] bg-[#A0716B] mx-auto mb-8" aria-hidden="true" />
-          <p className="font-['DM_Sans'] text-[16px] text-[#6B5E59] leading-[1.7] max-w-2xl mx-auto mb-6">{article.lead}</p>
-          <p className="font-['DM_Sans'] text-[13px] text-[#6B5E59]">Par {article.authorName}</p>
+          <p className="font-['MaisonNeue'] font-light text-[14px] text-[var(--warm)] leading-[1.9] max-w-2xl mx-auto mb-6">{article.lead}</p>
+          <p className="font-['MaisonNeue'] font-light text-[13px] text-[var(--warm)]">Par {article.authorName}</p>
         </div>
       </header>
 
@@ -161,21 +161,21 @@ export default function Article() {
         <div className="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,720px)] gap-10 lg:gap-14 justify-center max-w-[1000px] mx-auto">
           <aside className="hidden lg:block">
             <nav aria-label="Sommaire de l’article" className="sticky top-40 border-l-2 border-[#A0716B] pl-5">
-              <p className="font-['DM_Sans'] font-medium text-[11px] tracking-[0.2em] uppercase text-[#3D2314] mb-5">SOMMAIRE</p>
+              <p className="font-['MaisonNeue'] font-light text-[13px] text-[var(--warm)] mb-5">SOMMAIRE</p>
               <div className="space-y-3">
                 {headings.map((heading) => (
-                  <a key={heading.id} href={`#${heading.id}`} className="block font-['DM_Sans'] text-[13px] leading-[1.4] text-[#6B5E59] no-underline hover:text-[#A0716B] transition-colors">{heading.text}</a>
+                  <a key={heading.id} href={`#${heading.id}`} className="block font-['MaisonNeue'] font-light text-[13px] leading-[1.4] text-[var(--warm)] no-underline hover:text-[#A0716B] transition-colors">{heading.text}</a>
                 ))}
-                {hasFaq && <a href="#faq" className="block font-['DM_Sans'] text-[13px] leading-[1.4] text-[#6B5E59] no-underline hover:text-[#A0716B] transition-colors">Questions fréquentes</a>}
+                {hasFaq && <a href="#faq" className="block font-['MaisonNeue'] font-light text-[13px] leading-[1.4] text-[var(--warm)] no-underline hover:text-[#A0716B] transition-colors">Questions fréquentes</a>}
               </div>
             </nav>
           </aside>
 
           <article>
-            {article.intro.map((paragraph, index) => <p key={`intro-${index}`} className="font-['DM_Sans'] text-[16px] text-[#6B5E59] leading-[1.9] mb-6">{autoLinkMarkdown(paragraph)}</p>)}
+            {article.intro.map((paragraph, index) => <p key={`intro-${index}`} className="font-['MaisonNeue'] font-light text-[16px] text-[var(--moka)] leading-[1.9] mb-6">{autoLinkMarkdown(paragraph)}</p>)}
             {body}
             <div className="border-t-2 border-[#3D2314] mt-12 pt-8">
-              {article.conclusion.map((paragraph, index) => <p key={`conclusion-${index}`} className="font-['DM_Sans'] text-[16px] text-[#6B5E59] leading-[1.9] mb-6">{autoLinkMarkdown(paragraph)}</p>)}
+              {article.conclusion.map((paragraph, index) => <p key={`conclusion-${index}`} className="font-['MaisonNeue'] font-light text-[16px] text-[var(--moka)] leading-[1.9] mb-6">{autoLinkMarkdown(paragraph)}</p>)}
             </div>
           </article>
         </div>
@@ -186,12 +186,13 @@ export default function Article() {
       </div>
 
       <section className="max-w-6xl mx-auto px-6 md:px-12 py-14 md:py-16">
-        <h2 className="font-['FreeSerif'] font-bold text-[32px] text-[#3D2314] mb-8">À lire aussi</h2>
+        <h2 className="font-['FreeSerif'] font-black text-[34px] md:text-[40px] text-[var(--moka)] leading-[1.1] mb-4">À lire aussi</h2>
+        <div className="w-12 h-[1px] bg-[var(--primary)] mb-8" aria-hidden="true" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {relatedArticles.map((relatedArticle) => <ArticleCard key={relatedArticle.slug} article={relatedArticle} />)}
         </div>
         <div className="mt-8">
-          <Link to="/conseils" className="inline-block font-['DM_Sans'] font-medium text-[11px] tracking-[0.2em] uppercase text-[#3D2314] border-b border-[#A0716B] pb-1 no-underline hover:text-[#A0716B] transition-colors">TOUS LES CONSEILS</Link>
+          <Link to="/conseils" className="inline-block font-['MaisonNeue'] font-bold text-[12px] uppercase tracking-[2.5px] text-[var(--moka)] border-b border-[#A0716B] pb-1 no-underline hover:text-[#A0716B] transition-colors">TOUS LES CONSEILS</Link>
         </div>
       </section>
 

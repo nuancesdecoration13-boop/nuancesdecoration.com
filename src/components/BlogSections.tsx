@@ -19,10 +19,10 @@ export function ArticleCard({ article }: { article: Article }) {
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>
-        <span className="block font-['DM_Sans'] font-medium text-[11px] tracking-[0.2em] uppercase text-[#A0716B] mb-2">{article.category}</span>
-        <h3 className="font-['FreeSerif'] font-bold text-[22px] text-[#3D2314] leading-[1.15] mb-3 group-hover:text-[#A0716B] transition-colors">{article.title}</h3>
-        <p className="font-['DM_Sans'] text-[14px] text-[#6B5E59] leading-[1.6] mb-3">{article.metaDescription}</p>
-        <span className="inline-block font-['DM_Sans'] font-medium text-[11px] tracking-[0.2em] uppercase text-[#3D2314] border-b border-[#A0716B] pb-1">LIRE L'ARTICLE</span>
+        <span className="block font-['MaisonNeue'] font-bold text-[11px] uppercase tracking-[2.5px] text-[#A0716B] mb-2">{article.category}</span>
+        <h3 className="font-['FreeSerif'] font-black text-[26px] text-[var(--moka)] leading-[1.25] mb-3 group-hover:text-[#A0716B] transition-colors">{article.title}</h3>
+        <p className="font-['MaisonNeue'] font-light text-[14px] text-[var(--warm)] leading-[1.9] mb-3">{article.metaDescription}</p>
+        <span className="inline-block font-['MaisonNeue'] font-bold text-[12px] uppercase tracking-[2.5px] text-[var(--moka)] border-b border-[#A0716B] pb-1">LIRE L'ARTICLE</span>
       </Link>
     </article>
   );
@@ -39,13 +39,13 @@ export function RideauxPromoBlock({ variant = 'rideaux' }: { variant?: 'rideaux'
           <img src={image} alt={isStores ? 'Stores sur mesure' : 'Rideaux sur mesure'} width={800} height={533} loading="lazy" className="w-full h-full object-cover" />
         </div>
         <div className="text-center md:text-left">
-          <h2 className="font-['FreeSerif'] font-bold text-[30px] text-[#3D2314] leading-[1.15] mb-3">{isStores ? 'Vos stores sur mesure' : 'Vos rideaux sur mesure'}</h2>
-          <p className="font-['DM_Sans'] text-[15px] text-[#6B5E59] leading-[1.7] mb-6 max-w-md mx-auto md:mx-0">
+          <h2 className="font-['FreeSerif'] font-black text-[34px] md:text-[40px] text-[var(--moka)] leading-[1.1] mb-3">{isStores ? 'Vos stores sur mesure' : 'Vos rideaux sur mesure'}</h2>
+          <p className="font-['MaisonNeue'] font-light text-[14px] text-[var(--warm)] leading-[1.9] mb-6 max-w-md mx-auto md:mx-0">
             {isStores
               ? 'Store bateau, enrouleur, vénitien ou paroi japonaise : nous confectionnons et posons vos stores sur mesure, à Marseille.'
               : 'Rideaux, doublures et têtes de rideaux confectionnés sur mesure dans notre atelier marseillais, pour un tombé parfait.'}
           </p>
-          <Link to={link} className="inline-block font-['DM_Sans'] font-medium text-[11px] tracking-[0.2em] uppercase text-[#3D2314] border-b border-[#A0716B] pb-1 no-underline hover:text-[#A0716B] transition-colors">
+          <Link to={link} className="inline-block w-full sm:w-auto text-center font-['MaisonNeue'] font-bold text-[12px] tracking-[2.5px] uppercase text-[var(--linen)] bg-[var(--moka)] border-none py-3 px-6 cursor-pointer no-underline transition-colors hover:bg-[var(--charcoal)]">
             DÉCOUVRIR {isStores ? 'NOS STORES' : 'NOS RIDEAUX'}
           </Link>
         </div>
