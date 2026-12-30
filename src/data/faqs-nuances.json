@@ -1,339 +1,339 @@
 {
- "sectionLabel": "Questions fréquentes",
- "contactLabel": "Nous contacter",
- "contactUrl": "/contact",
- "pages": [
-  {
-   "label": "Rideaux sur mesure",
-   "url": "/realisations/rideaux/",
-   "title": "Vos questions sur les rideaux sur mesure",
-   "qs": [
+  "sectionLabel": "Questions fréquentes",
+  "contactLabel": "Nous contacter",
+  "contactUrl": "/contact",
+  "pages": [
     {
-     "q": "Quel est le délai pour la confection de rideaux sur mesure?",
-     "a": [
-      "Comptez minimum 3 semaines entre la validation du devis et la pose. Le délai dépend surtout de la disponibilité du tissu choisi, et de la dimension des rideaux. Nous vous donnons une date précise au moment du devis."
-     ]
+      "label": "Rideaux sur mesure",
+      "url": "/realisations/rideaux/",
+      "title": "Vos questions sur les rideaux sur mesure",
+      "qs": [
+        {
+          "q": "Quel est le délai pour la confection de rideaux sur mesure ?",
+          "a": [
+            "Comptez minimum 3 semaines entre la validation du devis et la pose. Le délai dépend surtout de la disponibilité du tissu choisi, et de la dimension des rideaux. Nous vous donnons une date précise au moment du devis."
+          ]
+        },
+        {
+          "q": "Combien coûtent des rideaux sur mesure ?",
+          "a": [
+            "Le prix dépend de la taille de vos fenêtres, du tissu, de la doublure et de la tête de rideau. Après la prise de mesures, vous recevez un devis détaillé, poste par poste."
+          ]
+        },
+        {
+          "q": "Venez-vous prendre les mesures chez moi ?",
+          "a": [
+            "Oui. Nous venons chez vous pour vous conseiller, prendre les mesures et étudier la pose : hauteur sous plafond, type de fenêtre, support existant. Le déplacement sera facturé, et déduit d’un devis signé. Vous pouvez aussi choisir de venir directement dans notre showroom à Marseille, avec vos mesures."
+          ]
+        },
+        {
+          "q": "Quelle tête de rideau choisir ?",
+          "a": [
+            "Cela va dépendre du rendu final souhaité ainsi que de la tringlerie choisie. La tête wave dessine des vagues régulières. Les plis flamands et la pince plate donnent un tombé plus structuré, plus classique. Les anneaux à pinces et le passe-tringle conviennent aux rideaux simples. Le galon fronceur offre un froncé souple. Nous pourrons vous conseiller sur la finition lors de notre rendez-vous."
+          ]
+        },
+        {
+          "q": "Faut-il doubler ses rideaux ?",
+          "a": [
+            "Une doublure n’est pas nécessaire selon votre besoin et l’emplacement de la fenêtre. La doublure occultante coupe la lumière et sera utile dans une chambre. La doublure thermique limite les pertes de chaleur en hiver et garde la fraîcheur en été."
+          ]
+        },
+        {
+          "q": "Mes fenêtres sont très larges. Est-ce possible ?",
+          "a": [
+            "Oui. Quand la fenêtre dépasse la laize du tissu, nous assemblons les lés avec des coutures discrètes, alignées sur les raccords de motif. Certains tissus existent aussi en grande largeur, pour éviter de faire des assemblages."
+          ]
+        },
+        {
+          "q": "Fournissez-vous et posez-vous les tringles et les rails ?",
+          "a": [
+            "Oui. Nous choisissons avec vous le support adapté, tringle ou rail, et nous proposons le service de pose en supplément."
+          ]
+        },
+        {
+          "q": "Dans quels secteurs intervenez-vous ?",
+          "a": [
+            "Nous intervenons à Marseille et aux alentours (Cassis, La Ciotat, Bandol, Toulon, Aubagne, Aix-en-Provence, St-Rémy de Provence…)"
+          ]
+        }
+      ],
+      "key": "rideaux"
     },
     {
-     "q": "Combien coûtent des rideaux sur mesure?",
-     "a": [
-      "Le prix dépend de la taille de vos fenêtres, du tissu, de la doublure et de la tête de rideau. Après la prise de mesures, vous recevez un devis détaillé, poste par poste."
-     ]
+      "label": "Voilages sur mesure",
+      "url": "/realisations/voilages/",
+      "title": "Vos questions sur les voilages sur mesure",
+      "qs": [
+        {
+          "q": "Quelle est la différence entre un voilage et un rideau ?",
+          "a": [
+            "Le voilage filtre la lumière et préserve l'intimité sans assombrir la pièce. Il peut être plus ou moins transparent. Le rideau habille davantage la fenêtre et peut l'occulter. Beaucoup de clients associent les deux sur une même fenêtre, avec une tringle double ou un rail double voies."
+          ]
+        },
+        {
+          "q": "Quels tissus choisir pour un voilage ?",
+          "a": [
+            "Le lin donne un tombé naturel, légèrement froissé. L'étamine et le voile de coton restent plus fluides et plus réguliers. Attention, la couleur d’un voilage change beaucoup selon l'exposition : nous vous montrerons les échantillons à la lumière de votre pièce."
+          ]
+        },
+        {
+          "q": "Un voilage protège-t-il des regards ?",
+          "a": [
+            "Cela va dépendre de la transparence du tissu choisi. Mais en règle générale, oui un voilage protège des regards. Le soir, lumière allumée, un voilage léger laisse deviner les silhouettes. Pour une chambre ou un rez-de-chaussée sur rue, nous conseillons un voilage plus épais ou un rideau en complément."
+          ]
+        },
+        {
+          "q": "Quelle ampleur prévoir ?",
+          "a": [
+            "Pour un joli froncé, on compte en général deux fois la largeur de la tringle en tissu. Moins d'ampleur donne un voilage plat, qui paraît tendu. Nous calculons l'ampleur selon la finition de tête de rideau choisie."
+          ]
+        },
+        {
+          "q": "Comment le voilage tombe-t-il droit ?",
+          "a": [
+            "Si le tissu est particulièrement léger, nous proposons de lester le bas avec un ourlet plombé. Le poids tend le tissu et l'aide à tomber droit, même fenêtre ouverte, quand l'air passe."
+          ]
+        },
+        {
+          "q": "Les voilages se lavent-ils facilement ?",
+          "a": [
+            "La plupart se lavent en machine, à basse température, et s'étendent encore humides, sans repassage. Le lin peut rétrécir légèrement au premier lavage. Nous vous indiquons l'entretien de chaque tissu au moment du choix, et vous fournissons un guide d’entretien lors de la livraison."
+          ]
+        },
+        {
+          "q": "Combien de temps faut-il pour réaliser des voilages ?",
+          "a": [
+            "Comptez minimum 3 semaines entre la validation du devis et la livraison. Nous vous donnons une date précise au moment du devis."
+          ]
+        }
+      ],
+      "key": "voilages"
     },
     {
-     "q": "Venez-vous prendre les mesures chez moi?",
-     "a": [
-      "Oui. Nous venons chez vous pour vous conseiller, prendre les mesures et étudier la pose : hauteur sous plafond, type de fenêtre, support existant. Le déplacement sera facturé, et déduit d’un devis signé. Vous pouvez aussi choisir de venir directement dans notre showroom à Marseille, avec vos mesures."
-     ]
+      "label": "Stores sur mesure",
+      "url": "/realisations/stores/",
+      "title": "Vos questions sur les stores sur mesure",
+      "qs": [
+        {
+          "q": "Store bateau, enrouleur ou panneaux japonais : lequel choisir ?",
+          "a": [
+            "Le store bateau remonte en plis horizontaux. Il convient à tout type de tissus, et à toutes pièces. Le store enrouleur s'enroule sur un tube en haut de la fenêtre : c'est la solution la plus discrète. Les panneaux japonais coulissent sur un rail. Ils sont adaptés aux grandes baies ou en tant que séparateur d’espaces."
+          ]
+        },
+        {
+          "q": "Un store peut-il être occultant ?",
+          "a": [
+            "Oui. Nous pouvons doubler le tissu de n’importe quel store d'une doublure occultante, ou nous pouvons opter pour un tissu déjà occultant. Selon l'encadrement de la fenêtre, un léger filet de lumière peut passer sur les côtés. Une pose qui déborde un peu sur les côtés de la fenêtre le réduit."
+          ]
+        },
+        {
+          "q": "Pose dans l'embrasure ou au-dessus de la fenêtre ?",
+          "a": [
+            "Cela va dépendre de la configuration de votre fenêtre dans la pièce. Posé dans l'embrasure, le store se fait discret, mais il demande un minimum de profondeur et des poignées de fenêtre dégagées. Posé au-dessus, il couvre mieux la fenêtre et occulte davantage. Lors de notre rendez-vous sur place, nous vous conseillerons sur le type de pose à choisir."
+          ]
+        },
+        {
+          "q": "Comment se manœuvre le store ?",
+          "a": [
+            "Selon le type de store choisi, il pourra se manœuvrer à l’aide d’une chaînette ou d’un cordon, sur le côté de votre choix."
+          ]
+        },
+        {
+          "q": "Peut-on assortir un store et des rideaux ?",
+          "a": [
+            "Oui. Un store bateau sous des rideaux du même tissu, ou d'un tissu assorti, donne une fenêtre très habillée. Nous composons l'ensemble avec vous en rendez-vous."
+          ]
+        },
+        {
+          "q": "Combien de temps faut-il pour réaliser un store ?",
+          "a": [
+            "Comptez minimum 3 semaines entre la validation du devis et la livraison. Le délai va dépendre de l’ampleur du projet. Nous vous donnons une date précise au moment du devis."
+          ]
+        }
+      ],
+      "key": "stores"
     },
     {
-     "q": "Quelle tête de rideau choisir?",
-     "a": [
-      "Cela va dépendre du rendu final souhaité ainsi que de la tringlerie choisie. La tête wave dessine des vagues régulières. Les plis flamands et la pince plate donnent un tombé plus structuré, plus classique. Les anneaux à pinces et le passe-tringle conviennent aux rideaux simples. Le galon fronceur offre un froncé souple. Nous pourrons vous conseiller sur la finition lors de notre rendez-vous."
-     ]
+      "label": "Banquettes et coussins sur mesure (Intérieur)",
+      "url": "/realisations/banquettes/",
+      "title": "Vos questions sur les banquettes et coussins sur mesure",
+      "qs": [
+        {
+          "q": "Pouvez-vous réaliser une banquette sur une structure existante ?",
+          "a": [
+            "Oui, nous pouvons réaliser des banquettes pour toute structure en bois ou béton, et pour tous vos espaces. Nous prenons les mesures sur place, selon les angles arrondis ou non. Nous réalisons ensuite les housses d'assise et de dossier à la forme exacte selon les gabarits pris sur place."
+          ]
+        },
+        {
+          "q": "Quelle mousse choisir ?",
+          "a": [
+            "Tout dépend de l'usage. Pour une assise utilisée tous les jours, nous conseillons une mousse haute densité, ferme, d'au moins 8 cm d'épaisseur. Pour un dossier, une mousse de densité moyenne recouverte de ouate apporte plus de confort. Un garnissage en ouate ou en plume donne davantage de moelleux, avec un rendu de coussin déco."
+          ]
+        },
+        {
+          "q": "Quel tissu résiste à un usage quotidien ?",
+          "a": [
+            "Nous regardons la résistance à l'abrasion, mesurée en cycles Martindale. Pour une assise de tous les jours, nous conseillons au moins 20 000 cycles, idéalement 25 000. Avec des enfants ou des animaux, un tissu traité anti-taches facilite l'entretien. Pour une banquette d'extérieur, nous proposons aussi une large collection de tissus anti-UV et déperlants."
+          ]
+        },
+        {
+          "q": "Qu’est-ce que la finition passepoil sur une banquette ?",
+          "a": [
+            "Le passepoil est un fin cordon gainé de tissu, cousu dans les coutures. Il souligne les lignes du coussin et donne une finition nette. Nous pouvons le réaliser dans le tissu de la banquette, pour un rendu sobre, ou dans une autre couleur pour contraster. Nous vous montrerons les différentes finitions en rendez-vous."
+          ]
+        },
+        {
+          "q": "Les housses sont-elles déhoussables ?",
+          "a": [
+            "Oui, grâce à une fermeture à zip discrète, cousue à l’arrière des housses. Vous pouvez ainsi les enlever facilement pour pouvoir les nettoyer."
+          ]
+        },
+        {
+          "q": "Pouvez-vous refaire des coussins existants ?",
+          "a": [
+            "Oui, nous reprenons les cotes de vos anciens coussins afin de confectionner les housses sur mesure dans le tissu de votre choix. Et si nécessaire, nous pouvons également changer la mousse ou le garnissage."
+          ]
+        },
+        {
+          "q": "Que comprend le linge de maison ?",
+          "a": [
+            "Notre collection de linge de maison n’est pas permanente. Nous proposons des produits finis à la vente ou bien les produits de votre choix sur-mesure : nappes, serviettes, plaids, jetés de lit, têtes de lit… Chaque pièce est confectionnée à vos dimensions, dans le tissu de votre choix."
+          ]
+        },
+        {
+          "q": "Combien de temps faut-il pour une banquette sur mesure ?",
+          "a": [
+            "Comptez minimum 3 semaines entre la validation du devis et la livraison. Le délai va dépendre de l’ampleur du projet. Nous vous donnons une date précise au moment du devis."
+          ]
+        }
+      ],
+      "key": "banquettes"
     },
     {
-     "q": "Faut-il doubler ses rideaux?",
-     "a": [
-      "Une doublure n’est pas nécessaire selon votre besoin et l’emplacement de la fenêtre. La doublure occultante coupe la lumière et sera utile dans une chambre. La doublure thermique limite les pertes de chaleur en hiver et garde la fraîcheur en été."
-     ]
+      "label": "Banquettes d'extérieur sur mesure (Extérieur)",
+      "url": "/realisations/banquettes-exterieur-sur-mesure/",
+      "title": "Vos questions sur les textiles d'extérieur sur mesure",
+      "qs": [
+        {
+          "q": "Quels tissus résistent dehors ?",
+          "a": [
+            "Nous avons une large gamme de tissus d'extérieur, le plus souvent en acrylique teint dans la masse. La couleur tient au soleil, le tissu est déperlant, il sèche vite et il est traité contre les moisissures."
+          ]
+        },
+        {
+          "q": "Les coussins peuvent-ils rester dehors sous la pluie ?",
+          "a": [
+            "Avec une mousse drainante, l'eau traverse le coussin au lieu de s'y loger, et il sèche rapidement. Pour les faire durer, nous conseillons de les rentrer ou de les couvrir pendant l'hiver."
+          ]
+        },
+        {
+          "q": "Comment entretenir les coussins d'extérieur ?",
+          "a": [
+            "Un brossage régulier suffit. Pour une tache, nettoyez à l'eau tiède savonneuse, rincez, puis laissez sécher à l'air. Pour un entretien plus profond, vous pouvez déhousser vos housses et les laver en machine en respectant les conseils d’entretien fournis."
+          ]
+        },
+        {
+          "q": "Pouvez-vous refaire les coussins d'un salon de jardin existant ?",
+          "a": [
+            "Oui, nous reprenons les cotes de votre mobilier et réalisons de nouveaux coussins à sa forme exacte."
+          ]
+        },
+        {
+          "q": "Réalisez-vous aussi des bains de soleil et des transats ?",
+          "a": [
+            "Oui. Nous confectionnons des matelas ou des coussins pour transat et bain de soleil, à vos dimensions."
+          ]
+        },
+        {
+          "q": "Quand commander pour l'été ?",
+          "a": [
+            "Les demandes se concentrent au printemps. Pour profiter de votre terrasse dès le début de l’été nous vous conseillons de commander février-mars."
+          ]
+        },
+        {
+          "q": "Combien de temps faut-il pour une banquette sur mesure ?",
+          "a": [
+            "Comptez minimum 3 semaines entre la validation du devis et la livraison. Le délai va dépendre de l’ampleur du projet. Nous vous donnons une date précise au moment du devis."
+          ]
+        }
+      ],
+      "key": "exterieur"
     },
     {
-     "q": "Mes fenêtres sont très larges. Est-ce possible?",
-     "a": [
-      "Oui. Quand la fenêtre dépasse la laize du tissu, nous assemblons les lés avec des coutures discrètes, alignées sur les raccords de motif. Certains tissus existent aussi en grande largeur, pour éviter de faire des assemblages."
-     ]
+      "label": "Sellerie bateau sur mesure",
+      "url": "/realisations/nautique-sellerie-sur-mesure/",
+      "title": "Vos questions sur la sellerie bateau sur mesure",
+      "qs": [
+        {
+          "q": "Quels éléments réalisez-vous pour un bateau ?",
+          "a": [
+            "Banquettes de cockpit, bains de soleil, couchages et matelas de cabine. Pour une autre demande, envoyez-nous des photos et nous vous dirons si cela est réalisable."
+          ]
+        },
+        {
+          "q": "Venez-vous prendre les mesures à bord ?",
+          "a": [
+            "Oui. Nous nous déplaçons sur le bateau afin de pouvoir prendre les mesures, et surtout les gabarits pour les formes arrondies."
+          ]
+        },
+        {
+          "q": "Quels matériaux utilisez-vous ?",
+          "a": [
+            "À l'extérieur, nous travaillons des tissus et des similis cuir marins, qui résistent au sel, aux UV et à l'humidité. À l’intérieur du bateau, dans les cabines, nous pouvons choisir des tissus plus doux."
+          ]
+        },
+        {
+          "q": "Peut-on refaire les housses d’anciens coussins ?",
+          "a": [
+            "Oui. Les anciens coussins servent de modèle, et nous pouvons totalement refaire seulement les housses d’anciens coussins ou banquettes si les mousses sont toujours en bon état."
+          ]
+        },
+        {
+          "q": "Quand faire refaire sa sellerie ?",
+          "a": [
+            "Hors saison, de préférence en automne ou en hiver. Le bateau est moins utilisé et la sellerie est prête pour les premières sorties. Comptez minimum 4 semaines de confection."
+          ]
+        },
+        {
+          "q": "Comment entretenir la sellerie ?",
+          "a": [
+            "Rincez à l'eau douce après les sorties, laissez sécher à l'air, et protégez les coussins sous une housse ou à l'abri pendant l'hiver."
+          ]
+        }
+      ],
+      "key": "bateau"
     },
     {
-     "q": "Fournissez-vous et posez-vous les tringles et les rails?",
-     "a": [
-      "Oui. Nous choisissons avec vous le support adapté, tringle ou rail, et nous proposons le service de pose en supplément."
-     ]
-    },
-    {
-     "q": "Dans quels secteurs intervenez-vous?",
-     "a": [
-      "Nous intervenons à Marseille et aux alentours (Cassis, La Ciotat, Bandol, Toulon, Aubagne, Aix-en-Provence, St-Rémy de Provence…)"
-     ]
+      "label": "Professionnels",
+      "url": "/professionnels/",
+      "title": "Vos questions sur nos projets professionnels",
+      "qs": [
+        {
+          "q": "Travaillez-vous avec les architectes et les décorateurs ?",
+          "a": [
+            "Oui nous travaillons en collaboration avec les architectes et décorateurs d’intérieur afin de concrétiser vos idées. En se basant sur vos plans et descriptifs, nous proposons des tissus adaptés et nous nous coordonnons avec les autres corps de métier du chantier afin de livrer le projet dans les délais."
+          ]
+        },
+        {
+          "q": "Vos tissus conviennent-ils aux établissements recevant du public ?",
+          "a": [
+            "Oui. Dans un hôtel, un restaurant ou un commerce, les rideaux doivent en général être classés M1. Pour les assises, la référence est la norme EN 1021-1 et 2 (cigarette et petite flamme). Nous proposons des tissus classés pour chaque usage et pouvons fournir les procès-verbaux sur demande."
+          ]
+        },
+        {
+          "q": "Pouvez-vous réaliser des séries, par exemple pour un hôtel ?",
+          "a": [
+            "Oui. Nous réalisons des rideaux, des assises et des coussins identiques ou assortis pour plusieurs chambres ou plusieurs salles."
+          ]
+        },
+        {
+          "q": "Comment se déroule un devis professionnel ?",
+          "a": [
+            "Nous partons de vos plans ou d'une visite sur place. Une fois les éléments techniques et les tissus validés, vous recevrez un devis détaillé, pièce par pièce ou lot par lot."
+          ]
+        }
+      ],
+      "key": "professionnels"
     }
-   ],
-   "key": "rideaux"
-  },
-  {
-   "label": "Voilages sur mesure",
-   "url": "/realisations/voilages/",
-   "title": "Vos questions sur les voilages sur mesure",
-   "qs": [
-    {
-     "q": "Quelle est la différence entre un voilage et un rideau?",
-     "a": [
-      "Le voilage filtre la lumière et préserve l'intimité sans assombrir la pièce. Il peut être plus ou moins transparent. Le rideau habille davantage la fenêtre et peut l'occulter. Beaucoup de clients associent les deux sur une même fenêtre, avec une tringle double ou un rail double voies."
-     ]
-    },
-    {
-     "q": "Quels tissus choisir pour un voilage?",
-     "a": [
-      "Le lin donne un tombé naturel, légèrement froissé. L'étamine et le voile de coton restent plus fluides et plus réguliers. Attention, la couleur d’un voilage change beaucoup selon l'exposition : nous vous montrerons les échantillons à la lumière de votre pièce."
-     ]
-    },
-    {
-     "q": "Un voilage protège-t-il des regards?",
-     "a": [
-      "Cela va dépendre de la transparence du tissu choisi. Mais en règle générale, oui un voilage protège des regards. Le soir, lumière allumée, un voilage léger laisse deviner les silhouettes. Pour une chambre ou un rez-de-chaussée sur rue, nous conseillons un voilage plus épais ou un rideau en complément."
-     ]
-    },
-    {
-     "q": "Quelle ampleur prévoir?",
-     "a": [
-      "Pour un joli froncé, on compte en général deux fois la largeur de la tringle en tissu. Moins d'ampleur donne un voilage plat, qui paraît tendu. Nous calculons l'ampleur selon la finition de tête de rideau choisie."
-     ]
-    },
-    {
-     "q": "Comment le voilage tombe-t-il droit?",
-     "a": [
-      "Si le tissu est particulièrement léger, nous proposons de lester le bas avec un ourlet plombé. Le poids tend le tissu et l'aide à tomber droit, même fenêtre ouverte, quand l'air passe."
-     ]
-    },
-    {
-     "q": "Les voilages se lavent-ils facilement?",
-     "a": [
-      "La plupart se lavent en machine, à basse température, et s'étendent encore humides, sans repassage. Le lin peut rétrécir légèrement au premier lavage. Nous vous indiquons l'entretien de chaque tissu au moment du choix, et vous fournissons un guide d’entretien lors de la livraison."
-     ]
-    },
-    {
-     "q": "Combien de temps faut-il pour réaliser des voilages?",
-     "a": [
-      "Comptez minimum 3 semaines entre la validation du devis et la livraison. Nous vous donnons une date précise au moment du devis."
-     ]
-    }
-   ],
-   "key": "voilages"
-  },
-  {
-   "label": "Stores sur mesure",
-   "url": "/realisations/stores/",
-   "title": "Vos questions sur les stores sur mesure",
-   "qs": [
-    {
-     "q": "Store bateau, enrouleur ou panneaux japonais : lequel choisir?",
-     "a": [
-      "Le store bateau remonte en plis horizontaux. Il convient à tout type de tissus, et à toutes pièces. Le store enrouleur s'enroule sur un tube en haut de la fenêtre : c'est la solution la plus discrète. Les panneaux japonais coulissent sur un rail. Ils sont adaptés aux grandes baies ou en tant que séparateur d’espaces."
-     ]
-    },
-    {
-     "q": "Un store peut-il être occultant?",
-     "a": [
-      "Oui. Nous pouvons doubler le tissu de n’importe quel store d'une doublure occultante, ou nous pouvons opter pour un tissu déjà occultant. Selon l'encadrement de la fenêtre, un léger filet de lumière peut passer sur les côtés. Une pose qui déborde un peu sur les côtés de la fenêtre le réduit."
-     ]
-    },
-    {
-     "q": "Pose dans l'embrasure ou au-dessus de la fenêtre?",
-     "a": [
-      "Cela va dépendre de la configuration de votre fenêtre dans la pièce. Posé dans l'embrasure, le store se fait discret, mais il demande un minimum de profondeur et des poignées de fenêtre dégagées. Posé au-dessus, il couvre mieux la fenêtre et occulte davantage. Lors de notre rendez-vous sur place, nous vous conseillerons sur le type de pose à choisir."
-     ]
-    },
-    {
-     "q": "Comment se manœuvre le store?",
-     "a": [
-      "Selon le type de store choisi, il pourra se manœuvrer à l’aide d’une chaînette ou d’un cordon, sur le côté de votre choix."
-     ]
-    },
-    {
-     "q": "Peut-on assortir un store et des rideaux?",
-     "a": [
-      "Oui. Un store bateau sous des rideaux du même tissu, ou d'un tissu assorti, donne une fenêtre très habillée. Nous composons l'ensemble avec vous en rendez-vous."
-     ]
-    },
-    {
-     "q": "Combien de temps faut-il pour réaliser un store?",
-     "a": [
-      "Comptez minimum 3 semaines entre la validation du devis et la livraison. Le délai va dépendre de l’ampleur du projet. Nous vous donnons une date précise au moment du devis."
-     ]
-    }
-   ],
-   "key": "stores"
-  },
-  {
-   "label": "Banquettes et coussins sur mesure (Intérieur)",
-   "url": "/realisations/banquettes/",
-   "title": "Vos questions sur les banquettes et coussins sur mesure",
-   "qs": [
-    {
-     "q": "Pouvez-vous réaliser une banquette sur une structure existante?",
-     "a": [
-      "Oui, nous pouvons réaliser des banquettes pour toute structure en bois ou béton, et pour tous vos espaces. Nous prenons les mesures sur place, selon les angles arrondis ou non. Nous réalisons ensuite les housses d'assise et de dossier à la forme exacte selon les gabarits pris sur place."
-     ]
-    },
-    {
-     "q": "Quelle mousse choisir?",
-     "a": [
-      "Tout dépend de l'usage. Pour une assise utilisée tous les jours, nous conseillons une mousse haute densité, ferme, d'au moins 8 cm d'épaisseur. Pour un dossier, une mousse de densité moyenne recouverte de ouate apporte plus de confort. Un garnissage en ouate ou en plume donne davantage de moelleux, avec un rendu de coussin déco."
-     ]
-    },
-    {
-     "q": "Quel tissu résiste à un usage quotidien?",
-     "a": [
-      "Nous regardons la résistance à l'abrasion, mesurée en cycles Martindale. Pour une assise de tous les jours, nous conseillons au moins 20 000 cycles, idéalement 25 000. Avec des enfants ou des animaux, un tissu traité anti-taches facilite l'entretien. Pour une banquette d'extérieur, nous proposons aussi une large collection de tissus anti-UV et déperlants."
-     ]
-    },
-    {
-     "q": "Qu’est-ce que la finition passepoil sur une banquette?",
-     "a": [
-      "Le passepoil est un fin cordon gainé de tissu, cousu dans les coutures. Il souligne les lignes du coussin et donne une finition nette. Nous pouvons le réaliser dans le tissu de la banquette, pour un rendu sobre, ou dans une autre couleur pour contraster. Nous vous montrerons les différentes finitions en rendez-vous."
-     ]
-    },
-    {
-     "q": "Les housses sont-elles déhoussables?",
-     "a": [
-      "Oui, grâce à une fermeture à zip discrète, cousue à l’arrière des housses. Vous pouvez ainsi les enlever facilement pour pouvoir les nettoyer."
-     ]
-    },
-    {
-     "q": "Pouvez-vous refaire des coussins existants?",
-     "a": [
-      "Oui, nous reprenons les cotes de vos anciens coussins afin de confectionner les housses sur mesure dans le tissu de votre choix. Et si nécessaire, nous pouvons également changer la mousse ou le garnissage."
-     ]
-    },
-    {
-     "q": "Que comprend le linge de maison?",
-     "a": [
-      "Notre collection de linge de maison n’est pas permanente. Nous proposons des produits finis à la vente ou bien les produits de votre choix sur-mesure : nappes, serviettes, plaids, jetés de lit, têtes de lit… Chaque pièce est confectionnée à vos dimensions, dans le tissu de votre choix."
-     ]
-    },
-    {
-     "q": "Combien de temps faut-il pour une banquette sur mesure?",
-     "a": [
-      "Comptez minimum 3 semaines entre la validation du devis et la livraison. Le délai va dépendre de l’ampleur du projet. Nous vous donnons une date précise au moment du devis."
-     ]
-    }
-   ],
-   "key": "banquettes"
-  },
-  {
-   "label": "Banquettes d'extérieur sur mesure (Extérieur)",
-   "url": "/realisations/banquettes-exterieur-sur-mesure/",
-   "title": "Vos questions sur les textiles d'extérieur sur mesure",
-   "qs": [
-    {
-     "q": "Quels tissus résistent dehors?",
-     "a": [
-      "Nous avons une large gamme de tissus d'extérieur, le plus souvent en acrylique teint dans la masse. La couleur tient au soleil, le tissu est déperlant, il sèche vite et il est traité contre les moisissures."
-     ]
-    },
-    {
-     "q": "Les coussins peuvent-ils rester dehors sous la pluie?",
-     "a": [
-      "Avec une mousse drainante, l'eau traverse le coussin au lieu de s'y loger, et il sèche rapidement. Pour les faire durer, nous conseillons de les rentrer ou de les couvrir pendant l'hiver."
-     ]
-    },
-    {
-     "q": "Comment entretenir les coussins d'extérieur?",
-     "a": [
-      "Un brossage régulier suffit. Pour une tache, nettoyez à l'eau tiède savonneuse, rincez, puis laissez sécher à l'air. Pour un entretien plus profond, vous pouvez déhousser vos housses et les laver en machine en respectant les conseils d’entretien fournis."
-     ]
-    },
-    {
-     "q": "Pouvez-vous refaire les coussins d'un salon de jardin existant?",
-     "a": [
-      "Oui, nous reprenons les cotes de votre mobilier et réalisons de nouveaux coussins à sa forme exacte."
-     ]
-    },
-    {
-     "q": "Réalisez-vous aussi des bains de soleil et des transats?",
-     "a": [
-      "Oui. Nous confectionnons des matelas ou des coussins pour transat et bain de soleil, à vos dimensions."
-     ]
-    },
-    {
-     "q": "Quand commander pour l'été?",
-     "a": [
-      "Les demandes se concentrent au printemps. Pour profiter de votre terrasse dès le début de l’été nous vous conseillons de commander février-mars."
-     ]
-    },
-    {
-     "q": "Combien de temps faut-il pour une banquette sur mesure?",
-     "a": [
-      "Comptez minimum 3 semaines entre la validation du devis et la livraison. Le délai va dépendre de l’ampleur du projet. Nous vous donnons une date précise au moment du devis."
-     ]
-    }
-   ],
-   "key": "exterieur"
-  },
-  {
-   "label": "Sellerie bateau sur mesure",
-   "url": "/realisations/nautique-sellerie-sur-mesure/",
-   "title": "Vos questions sur la sellerie bateau sur mesure",
-   "qs": [
-    {
-     "q": "Quels éléments réalisez-vous pour un bateau?",
-     "a": [
-      "Banquettes de cockpit, bains de soleil, couchages et matelas de cabine. Pour une autre demande, envoyez-nous des photos et nous vous dirons si cela est réalisable."
-     ]
-    },
-    {
-     "q": "Venez-vous prendre les mesures à bord?",
-     "a": [
-      "Oui. Nous nous déplaçons sur le bateau afin de pouvoir prendre les mesures, et surtout les gabarits pour les formes arrondies."
-     ]
-    },
-    {
-     "q": "Quels matériaux utilisez-vous?",
-     "a": [
-      "À l'extérieur, nous travaillons des tissus et des similis cuir marins, qui résistent au sel, aux UV et à l'humidité. À l’intérieur du bateau, dans les cabines, nous pouvons choisir des tissus plus doux."
-     ]
-    },
-    {
-     "q": "Peut-on refaire les housses d’anciens coussins?",
-     "a": [
-      "Oui. Les anciens coussins servent de modèle, et nous pouvons totalement refaire seulement les housses d’anciens coussins ou banquettes si les mousses sont toujours en bon état."
-     ]
-    },
-    {
-     "q": "Quand faire refaire sa sellerie?",
-     "a": [
-      "Hors saison, de préférence en automne ou en hiver. Le bateau est moins utilisé et la sellerie est prête pour les premières sorties. Comptez minimum 4 semaines de confection."
-     ]
-    },
-    {
-     "q": "Comment entretenir la sellerie?",
-     "a": [
-      "Rincez à l'eau douce après les sorties, laissez sécher à l'air, et protégez les coussins sous une housse ou à l'abri pendant l'hiver."
-     ]
-    }
-   ],
-   "key": "bateau"
-  },
-  {
-   "label": "Professionnels",
-   "url": "/professionnels/",
-   "title": "Vos questions sur nos projets professionnels",
-   "qs": [
-    {
-     "q": "Travaillez-vous avec les architectes et les décorateurs?",
-     "a": [
-      "Oui nous travaillons en collaboration avec les architectes et décorateurs d’intérieur afin de concrétiser vos idées. En se basant sur vos plans et descriptifs, nous proposons des tissus adaptés et nous nous coordonnons avec les autres corps de métier du chantier afin de livrer le projet dans les délais."
-     ]
-    },
-    {
-     "q": "Vos tissus conviennent-ils aux établissements recevant du public?",
-     "a": [
-      "Oui. Dans un hôtel, un restaurant ou un commerce, les rideaux doivent en général être classés M1. Pour les assises, la référence est la norme EN 1021-1 et 2 (cigarette et petite flamme). Nous proposons des tissus classés pour chaque usage et pouvons fournir les procès-verbaux sur demande."
-     ]
-    },
-    {
-     "q": "Pouvez-vous réaliser des séries, par exemple pour un hôtel?",
-     "a": [
-      "Oui. Nous réalisons des rideaux, des assises et des coussins identiques ou assortis pour plusieurs chambres ou plusieurs salles."
-     ]
-    },
-    {
-     "q": "Comment se déroule un devis professionnel?",
-     "a": [
-      "Nous partons de vos plans ou d'une visite sur place. Une fois les éléments techniques et les tissus validés, vous recevrez un devis détaillé, pièce par pièce ou lot par lot."
-     ]
-    }
-   ],
-   "key": "professionnels"
-  }
- ]
+  ]
 }
