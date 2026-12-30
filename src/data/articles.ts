@@ -22,6 +22,11 @@ export interface Article {
   secondaryKeywords: string;
   heroImage: string;
   heroImageAlt: string;
+  heroCard: string;
+  heroWidth: number;
+  heroHeight: number;
+  cardWidth: number;
+  cardHeight: number;
   authorName: string;
   datePublished: string;
   dateModified: string;
@@ -59,42 +64,53 @@ type RawArticle = {
 
 // Photos d'en-tête choisies parmi les images déjà présentes dans le projet,
 // selon le texte alternatif (heroImageAlt) de chaque article.
-const HERO_IMAGES: Record<string, string> = {
-  'tetes-de-rideaux': 'naunces-177.jpg',
-  'types-de-stores': 'config-store-bateau.jpg',
-  'doublure-rideau': 'naunces-200.jpg',
-  'tringle-ou-rail-rideaux': 'A06E76D1-D8ED-442E-B697-76A033053A7F.JPG',
-  'longueur-rideaux-tombe': 'header-rideaux.jpg',
+// Copies allégées (WebP) générées dans public/images/blog/ : 1600 px pour
+// l'en-tête d'article, 800 px pour les cartes.
+const BLOG_IMAGES: Record<string, { hero: string; card: string; heroWidth: number; heroHeight: number; cardWidth: number; cardHeight: number }> = {
+  'tetes-de-rideaux': { hero: 'images/blog/tetes-de-rideaux-1600.webp', card: 'images/blog/tetes-de-rideaux-800.webp', heroWidth: 875, heroHeight: 1313, cardWidth: 800, cardHeight: 1200 },
+  'types-de-stores': { hero: 'images/blog/types-de-stores-1600.webp', card: 'images/blog/types-de-stores-800.webp', heroWidth: 1067, heroHeight: 1600, cardWidth: 800, cardHeight: 1200 },
+  'doublure-rideau': { hero: 'images/blog/doublure-rideau-1600.webp', card: 'images/blog/doublure-rideau-800.webp', heroWidth: 875, heroHeight: 1313, cardWidth: 800, cardHeight: 1200 },
+  'tringle-ou-rail-rideaux': { hero: 'images/blog/tringle-ou-rail-rideaux-1600.webp', card: 'images/blog/tringle-ou-rail-rideaux-800.webp', heroWidth: 1080, heroHeight: 1350, cardWidth: 800, cardHeight: 1000 },
+  'longueur-rideaux-tombe': { hero: 'images/blog/longueur-rideaux-tombe-1600.webp', card: 'images/blog/longueur-rideaux-tombe-800.webp', heroWidth: 1000, heroHeight: 1500, cardWidth: 800, cardHeight: 1200 },
 };
 
 const rawArticles = (rawData as { articles: RawArticle[] }).articles;
+const fallbackImages = BLOG_IMAGES['longueur-rideaux-tombe'];
 
-export const articles: Article[] = rawArticles.map((raw) => ({
-  slug: raw.slug,
-  url: raw.url,
-  seoTitle: raw.seoTitle,
-  metaDescription: raw.metaDescription,
-  title: raw.h1,
-  category: raw.category,
-  mainKeyword: raw.mainKeyword,
-  secondaryKeywords: raw.secondaryKeywords,
-  heroImage: image(HERO_IMAGES[raw.slug] ?? 'header-rideaux.jpg'),
-  heroImageAlt: raw.heroImageAlt,
-  authorName: raw.authorName,
-  datePublished: raw.datePublished,
-  dateModified: raw.dateModified,
-  related: raw.related,
-  lead: raw.lead,
-  intro: raw.intro,
-  blocks: raw.blocks.map((block) => {
+export const articles: Article[] = rawArticles.map((raw) => {
+  const imgs = BLOG_IMAGES[raw.slug] ?? fallbackImages;
+  return {
+    slug: raw.slug,
+    url: raw.url,
+    seoTitle: raw.seoTitle,
+    metaDescription: raw.metaDescription,
+    title: raw.h1,
+    category: raw.category,
+    mainKeyword: raw.mainKeyword,
+    secondaryKeywords: raw.secondaryKeywords,
+    heroImage: image(imgs.hero),
+    heroImageAlt: raw.heroImageAlt,
+    heroCard: image(imgs.card),
+    heroWidth: imgs.heroWidth,
+    heroHeight: imgs.heroHeight,
+    cardWidth: imgs.cardWidth,
+    cardHeight: imgs.cardHeight,
+    authorName: raw.authorName,
+    datePublished: raw.datePublished,
+    dateModified: raw.dateModified,
+    related: raw.related,
+    lead: raw.lead,
+    intro: raw.intro,
+    blocks: raw.blocks.map((block) => {
     if (block.type === 'h2') return { type: 'h2' as const, id: block.id ?? '', text: block.text ?? '' };
     if (block.type === 'h3') return { type: 'h3' as const, text: block.text ?? '' };
     if (block.type === 'faq') return { type: 'faq' as const };
     return { type: 'p' as const, text: block.text ?? '' };
-  }),
-  faq: raw.faq,
-  conclusion: raw.conclusion,
-}));
+    }),
+    faq: raw.faq,
+    conclusion: raw.conclusion,
+  };
+});
 
 export const articleCategories = ['Tout', ...Array.from(new Set(articles.map((article) => article.category)))];
 

@@ -36,7 +36,7 @@ export default function Conseils() {
 
         <section className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 py-8 md:py-10 items-center">
           <Link to={`/conseils/${featuredArticle.slug}`} className="relative block overflow-hidden aspect-[4/3] group">
-            <img src={featuredArticle.heroImage} alt={featuredArticle.heroImageAlt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <img src={featuredArticle.heroCard} alt={featuredArticle.heroImageAlt} width={featuredArticle.cardWidth} height={featuredArticle.cardHeight} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
           </Link>
           <div>
             <p className="font-['MaisonNeue'] font-bold text-[9px] tracking-[2px] uppercase text-[var(--primary)] mb-5">À LA UNE <span className="mx-2">—</span> {featuredArticle.category}</p>

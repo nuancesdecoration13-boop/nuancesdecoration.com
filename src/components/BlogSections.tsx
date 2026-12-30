@@ -7,7 +7,7 @@ export function ArticleCard({ article, compact = false }: { article: Article; co
   return (
     <article className={compact ? 'flex gap-4 group' : 'group'}>
       <Link to={`/conseils/${article.slug}`} className={compact ? 'relative block w-28 h-24 shrink-0 overflow-hidden' : 'relative block overflow-hidden aspect-[4/3] mb-5'}>
-        <img src={article.heroImage} alt={article.heroImageAlt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        <img src={article.heroCard} alt={article.heroImageAlt} width={article.cardWidth} height={article.cardHeight} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
         {!compact && <span className="absolute bottom-2 left-2 bg-[var(--linen)] px-2 py-1 font-['MaisonNeue'] text-[9px] text-[var(--charcoal)]">{article.category}</span>}
       </Link>
       <div className={compact ? 'min-w-0' : ''}>

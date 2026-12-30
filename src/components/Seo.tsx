@@ -4,12 +4,13 @@ interface SeoProps {
   title: string;
   description: string;
   path: string;
+  image?: string;
   noIndex?: boolean;
 }
 
 const SITE_URL = 'https://nuancesdecoration.com';
 
-export default function Seo({ title, description, path, noIndex = false }: SeoProps) {
+export default function Seo({ title, description, path, image, noIndex = false }: SeoProps) {
   const normalizedPath = path.endsWith("/") ? path : `${path}/`;
   const fullUrl = `${SITE_URL}${normalizedPath}`;
 
@@ -31,6 +32,7 @@ export default function Seo({ title, description, path, noIndex = false }: SeoPr
     setMeta('og:description', description, 'property');
     setMeta('og:url', fullUrl, 'property');
     setMeta('og:type', 'website', 'property');
+    if (image) setMeta('og:image', `${SITE_URL}${image}`, 'property');
     setMeta('twitter:title', title);
     setMeta('twitter:description', description);
     setMeta('robots', noIndex ? 'noindex' : 'index');
@@ -44,7 +46,7 @@ export default function Seo({ title, description, path, noIndex = false }: SeoPr
     } else {
       link.href = fullUrl;
     }
-  }, [title, description, fullUrl, noIndex]);
+  }, [title, description, fullUrl, image, noIndex]);
 
   return null;
 }
